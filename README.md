@@ -22,7 +22,7 @@ BRTMap 由智石科技维护。本仓库是室内地图开发示例的统一入�
 
 ## 使用自己的建筑地图
 
-正在做医院导诊、展会导览、园区导视或地图可视化项目？欢迎[联系智石科技][contact]，沟通地图制作、路网配置或定位接入。来信可注明项目场景、楼栋和楼层数量、已有图纸格式，以及是否需要实时定位。
+正在做医院导诊、展会导览、园区导视或地图可视化项目？欢迎[联系智石科技][contact]，沟通地图制作、路网配置或定位接入，也可通过[组织主页联系方式][wechat]扫码添加微信。来信可注明项目场景、楼栋和楼层数量、已有图纸格式，以及是否需要实时定位。
 
 应用示例发布后以仓库所附许可证为准。SDK、建筑地图数据与在线服务适用各自的使用条款。
 
@@ -40,13 +40,14 @@ This is the official index for BRTMap indoor mapping examples by BrightBeacon (�
 
 Start with the [live examples][demo], then use the [JavaScript API reference][map] to integrate your own building. A valid building ID and map access token are required for building integration. Live positioning requires a site-specific setup and on-site validation.
 
-For map production, routing, or positioning support for your own building, [contact BrightBeacon][contact]. Include your use case, the number of buildings and floors, available floor plans, and any live positioning requirements. SDKs, building data, and hosted services have separate usage terms.
+For map production, routing, or positioning support for your own building, [email BrightBeacon][contact] or find our WeChat QR code in the [organization contact section][wechat]. Include your use case, the number of buildings and floors, available floor plans, and any live positioning requirements. SDKs, building data, and hosted services have separate usage terms.
 
-**[BRTMap on GitHub][org] · [Company website][website] · [developer@brtbeacon.com][contact]**
+**[BRTMap on GitHub][org] · [Company website][website] · [cloud@brtbeacon.com][contact]**
 
 [demo]: https://help.brtmap.com/online-example-threejs/index.html
 [docs]: https://help.brtmap.com/
 [map]: https://help.brtmap.com/docs/js/brtmap/BRTMAP.html
 [org]: https://github.com/BRTMap
 [website]: https://www.brtbeacon.com/
-[contact]: mailto:developer@brtbeacon.com?subject=BRTMap%20-%20Indoor%20Map%20Examples
+[wechat]: https://github.com/BRTMap#%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F
+[contact]: mailto:cloud@brtbeacon.com?subject=BRTMap%20-%20Indoor%20Map%20Examples
