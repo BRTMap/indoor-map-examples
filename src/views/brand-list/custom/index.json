@@ -1,0 +1,427 @@
+{
+    "basic": {
+        "style": {},
+        "class": []
+    },
+    "top": {
+        "style": {},
+        "class": [],
+        "wrap": {
+            "style": {},
+            "class": []
+        },
+        "back": {
+            "class": [
+                "line-right"
+            ],
+            "style": {},
+            "visible": true,
+            "type": "back",
+            "path": "",
+            "html-en": "<i class='brt-icon brt-back-b'></i>",
+            "html-zh": "<i class='brt-icon brt-back-b'></i>"
+        },
+        "search": {
+            "style": {},
+            "class": [],
+            "visible": true,
+            "type": "inner",
+            "path": "~/map?searchVisible=1",
+            "key": "placeholder",
+            "html-zh": "<div class=\"input\"><i class=\"brt-icon brt-search\"></i><span>${placeholder}</span></div>",
+            "html-en": "<div class=\"input\"><i class=\"brt-icon brt-search\"></i><span>${placeholder}</span></div>"
+        },
+        "enter": {
+            "class": [],
+            "style": {},
+            "visible": false,
+            "type": "inner",
+            "path": "~/map",
+            "html-en": "<i class='brt-icon brt-ditu'></i>",
+            "html-zh": "<i class='brt-icon brt-ditu'></i>"
+        }
+    },
+    "menus": {
+        "visible": true,
+        "style": {},
+        "class": [],
+        "axios": {
+            "classifyKey": "brand",
+            "pageSize": 20
+        },
+        "ul": {
+            "style": {},
+            "class": []
+        },
+        "body": {
+            "style": {},
+            "class": [],
+            "ul": {
+                "style": {},
+                "class": []
+            }
+        },
+        "children": [
+            {
+                "visible": true,
+                "childKey": "RECOMMENDS",
+                "key-zh": "CATEGORY_NAME",
+                "key-en": "CATEGORY_EN",
+                "class": [
+                    "rotate"
+                ],
+                "html-zh": "全部分类 <i class='brt-icon brt-xiangxia1'></i>",
+                "html-en": "All category <i class='brt-icon brt-xiangxia1'></i>",
+                "html-en-active": "${CATEGORY_EN} <i class='brt-icon brt-xiangxia1'></i>",
+                "html-zh-active": "${CATEGORY_NAME} <i class='brt-icon brt-xiangxia1'></i>",
+                "item": {
+                    "style": {},
+                    "class": [],
+                    "key-zh": "CATEGORY_NAME",
+                    "key-en": "CATEGORY_EN",
+                    "html-zh": "<span>${CATEGORY_NAME}</span>",
+                    "html-en": "<span>${CATEGORY_EN}</span>"
+                }
+            },
+            {
+                "visible": true,
+                "childKey": "FLOORS",
+                "key-zh": "label-zh",
+                "key-en": "label-en",
+                "class": [
+                    "rotate"
+                ],
+                "html-zh": "全部楼层 <i class='brt-icon brt-xiangxia1'></i>",
+                "html-en": "All floor <i class='brt-icon brt-xiangxia1'></i>",
+                "html-en-active": "${label-en} <i class='brt-icon brt-xiangxia1'></i>",
+                "html-zh-active": "${label-zh} <i class='brt-icon brt-xiangxia1'></i>",
+                "extendKeys": {
+                    "label-zh": "FLOOR_NAME",
+                    "label-en": "FLOOR_NAME",
+                    "value": "FLOOR_NAME"
+                },
+                "children": [
+                    {
+                        "label-zh": "全部楼层",
+                        "label-en": "All floor",
+                        "value": ""
+                    }
+                ],
+                "item": {
+                    "style": {},
+                    "class": [],
+                    "key-zh": "label-zh",
+                    "key-en": "label-en",
+                    "html-zh": "<span>${label-zh}</span>",
+                    "html-en": "<span>${label-en}</span>"
+                }
+            },
+            {
+                "visible": true,
+                "childKey": "SORTS",
+                "key-zh": "label-zh",
+                "key-en": "label-en",
+                "class": [
+                    "rotate"
+                ],
+                "html-zh": "排序方式 <i class='brt-icon brt-xiangxia1'></i>",
+                "html-en": "Sort <i class='brt-icon brt-xiangxia1'></i>",
+                "html-en-active": "${label-en} <i class='brt-icon brt-xiangxia1'></i>",
+                "html-zh-active": "${label-zh} <i class='brt-icon brt-xiangxia1'></i>",
+                "children": [
+                    {
+                        "label-zh": "综合排序",
+                        "label-en": "General",
+                        "value": 1
+                    },
+                    {
+                        "label-zh": "距离由近到远",
+                        "label-en": "Near to far",
+                        "value": 2
+                    },
+                    {
+                        "label-zh": "距离由远到近",
+                        "label-en": "Far to near",
+                        "value": 3
+                    }
+                ],
+                "item": {
+                    "style": {},
+                    "class": [],
+                    "key-zh": "label-zh",
+                    "key-en": "label-en",
+                    "html-zh": "<span>${label-zh}</span>",
+                    "html-en": "<span>${label-en}</span>"
+                }
+            }
+        ]
+    },
+    "body": {
+        "style": {},
+        "class": [],
+        "ul": {
+            "style": {},
+            "class": [],
+            "li": {
+                "style": {},
+                "class": []
+            }
+        }
+    },
+    "poi": {
+        "style": {
+            "--border-bottom": "none"
+        },
+        "class": [],
+        "type": "innerFn",
+        "path": "onSelect",
+        "icon": {
+            "visible": true,
+            "style": {},
+            "class": [],
+            "key": "IMAGE_URL",
+            "html-en": "<img style='width:.55rem;height:.55rem' src='${IMAGE_URL}'>",
+            "html-zh": "<img style='width:.55rem;height:.55rem' src='${IMAGE_URL}'>"
+        },
+        "content": {
+            "style": {},
+            "class": [],
+            "children": [
+                {
+                    "visible": true,
+                    "style": {},
+                    "class": [
+                        "ellipsis"
+                    ],
+                    "key-zh": [
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [],
+                            "key": "NAME",
+                            "html": "<span>${NAME}</span>"
+                        }
+                    ],
+                    "key-en": [
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [],
+                            "key": "NAME_EN",
+                            "html": "<span>${NAME_EN}</span>"
+                        }
+                    ]
+                },
+                {
+                    "visible": true,
+                    "style": {
+                        "--color": "#666666",
+                        "--font-size": "13px"
+                    },
+                    "class": [],
+                    "key-zh": [
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [
+                                "category"
+                            ],
+                            "key": "CATEGORY_NAME",
+                            "html": "<span>${CATEGORY_NAME}</span>"
+                        },
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [
+                                "tag"
+                            ],
+                            "key": "TAGS_V1",
+                            "child": {
+                                "styles": [],
+                                "classes": [],
+                                "key": "NAME",
+                                "html": "<span>${NAME}</span>",
+                                "maxLength": 0,
+                                "filter": {
+                                    "key": "TYPE",
+                                    "value": "TAG"
+                                }
+                            }
+                        }
+                    ],
+                    "key-en": [
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [
+                                "category"
+                            ],
+                            "key": "CATEGORY_EN",
+                            "html": "<span>${CATEGORY_EN}</span>"
+                        },
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [
+                                "tag"
+                            ],
+                            "key": "TAGS_V1",
+                            "child": {
+                                "styles": [],
+                                "classes": [],
+                                "key": "NAME_EN",
+                                "html": "<span>${NAME_EN}</span>",
+                                "maxLength": 0,
+                                "filter": {
+                                    "key": "TYPE",
+                                    "value": "TAG"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "visible": true,
+                    "style": {
+                        "--color": "#666666",
+                        "--font-size": "13px"
+                    },
+                    "class": [],
+                    "key-zh": [
+                        {
+                            "visible": false,
+                            "style": {},
+                            "class": [
+                                "category"
+                            ],
+                            "key": "CATEGORY_NAME",
+                            "html": "<span>${CATEGORY_NAME}</span>"
+                        },
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [],
+                            "key": "REGION_NAME",
+                            "html": "<span>${REGION_NAME}</span>"
+                        },
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [
+                                "jion-dot"
+                            ],
+                            "key": "ROOM_NUM",
+                            "html": "<span>${ROOM_NUM}</span>"
+                        },
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [
+                                "jion-dot"
+                            ],
+                            "key": "FLOOR_NAME",
+                            "html": "<span>${FLOOR_NAME}</span>"
+                        },
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [
+                                "jion-dot"
+                            ],
+                            "key": "DISTANCE_UNIT",
+                            "html": "<span>${DISTANCE_UNIT}</span>"
+                        }
+                    ],
+                    "key-en": [
+                        {
+                            "visible": false,
+                            "style": {},
+                            "class": [
+                                "category"
+                            ],
+                            "key": "CATEGORY_EN",
+                            "html": "<span>${CATEGORY_EN}</span>"
+                        },
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [],
+                            "key": "REGION_EN",
+                            "html": "<span>${REGION_EN}</span>"
+                        },
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [
+                                "jion-dot"
+                            ],
+                            "key": "ROOM_NUM",
+                            "html": "<span>${ROOM_NUM}</span>"
+                        },
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [
+                                "jion-dot"
+                            ],
+                            "key": "FLOOR_NAME",
+                            "html": "<span>${FLOOR_NAME}</span>"
+                        },
+                        {
+                            "visible": true,
+                            "style": {},
+                            "class": [
+                                "jion-dot"
+                            ],
+                            "key": "DISTANCE_UNIT",
+                            "html": "<span>${DISTANCE_UNIT}</span>"
+                        }
+                    ]
+                }
+            ]
+        },
+        "go": {
+            "visible": false,
+            "type": "inner",
+            "pathKey": "poi.POI_ID",
+            "path": "~/map?poiId=${poi.POI_ID}&type=1",
+            "key-zh": [
+                {
+                    "visible": true,
+                    "style": {},
+                    "class": [],
+                    "html": "<img src='${assets}/images/go/icon-01.png' />"
+                },
+                {
+                    "visible": false,
+                    "style": {},
+                    "class": [],
+                    "key": "DISTANCE_UNIT",
+                    "html": "<span>${DISTANCE_UNIT}</span>"
+                }
+            ],
+            "key-en": [
+                {
+                    "visible": true,
+                    "style": {},
+                    "class": [],
+                    "html": "<img src='${assets}/images/go/icon-01.png' />"
+                },
+                {
+                    "visible": false,
+                    "style": {},
+                    "class": [],
+                    "key": "DISTANCE_UNIT",
+                    "html": "<span>${DISTANCE_UNIT}</span>"
+                }
+            ]
+        }
+    },
+    "empty": {
+        "style": {},
+        "class": [],
+        "visible": true,
+        "html-en": "No Data",
+        "html-zh": "暂无该数据"
+    }
+}

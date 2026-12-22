@@ -1,0 +1,126 @@
+{
+    "banner": {
+        "style": {},
+        "type": null,
+        "path": null
+    },
+    "search": {
+        "visible": true,
+        "type": "inner",
+        "path": "~/map?searchVisible=1",
+        "html-zh": "<div class=\"input\"><i class=\"brt-icon brt-search\"></i><span>${placeholder}</span></div>",
+        "html-en": "<div class=\"input\"><i class=\"brt-icon brt-search\"></i><span>${placeholder}</span></div>",
+        "style": {
+            "--home-search-radius": "7px",
+            "--home-search-height": "40px",
+            "--home-search-padding": "15px 12px",
+            "--home-search-color": "#424242",
+            "--home-search-font-size": "14px",
+            "--home-search-bg": "rgba(255, 255, 255, 0.65)"
+        }
+    },
+    "entry": {
+        "visible": true,
+        "class":[],
+        "state": {
+            "visible": true,
+            "class": [],
+            "style":{},
+            "list": [
+                {
+                    "visible": true,
+                    "type": null,
+                    "path": null,
+                    "html-zh": "<span>${idleParkingCount}</span><small>剩余空车位</small>",
+                    "html-en": "<span>${idleParkingCount}</span><small>Empty parking</small>",
+                    "key": "idleParkingCount"
+                },
+                {
+                    "visible": true,
+                    "type": null,
+                    "path": null,
+                    "html-zh": "<span>${idleVipParkingCount}</span><small>可预约VIP车位</small>",
+                    "html-en": "<span>${idleVipParkingCount}</span><small>Reservable VIP parking space</small>",
+                    "key": "idleVipParkingCount"
+                },
+                {
+                    "visible": true,
+                    "type": null,
+                    "path": null,
+                    "html-zh": "<span>${idleRoomCount}</span><small>空闲母婴室</small>",
+                    "html-en": "<span>${idleRoomCount}</span><small>Infant room</small>",
+                    "key": "idleRoomCount"
+                }
+            ]
+        },
+        "entries": {
+            "visible": true,
+            "list": [
+                {
+                    "type": "inner",
+                    "path": "~/map",
+                    "html-zh": "<img src='${assets}/images/home/menu-01.png'><span>智能导航</span>",
+                    "html-en": "<img src='${assets}/images/home/menu-01.png'><span>Map</span>"
+                },
+                {
+                    "type": "inner",
+                    "path": "~/map?searchVisible=1",
+                    "html-zh": "<img src='${assets}/images/home/menu-02.png'><span>公共设施</span>",
+                    "html-en": "<img src='${assets}/images/home/menu-02.png'><span>Facility</span>"
+                },
+                {
+                    "type": "inner",
+                    "path": "~/find-car",
+                    "html-zh": "<img src='${assets}/images/home/menu-03.png'><span>智能寻车</span>",
+                    "html-en": "<img src='${assets}/images/home/menu-03.png'><span>Find car</span>"
+                },
+                {
+                    "type": "inner",
+                    "path": "~/parking-reserve",
+                    "html-zh": "<img src='${assets}/images/home/menu-04.png'><span>VIP车位预约</span>",
+                    "html-en": "<img src='${assets}/images/home/menu-04.png'><span>Parking reserve</span>"
+                },
+                {
+                    "type": "inner",
+                    "path": "~/infant-room",
+                    "html-zh": "<img src='${assets}/images/home/menu-05.png'><span>智慧母婴室</span>",
+                    "html-en": "<img src='${assets}/images/home/menu-05.png'><span>Infant room</span>"
+                },
+                {
+                    "type": "inner",
+                    "path": "~/brand-list",
+                    "html-zh": "<img src='${assets}/images/home/menu-06.png'><span>品牌服务</span>",
+                    "html-en": "<img src='${assets}/images/home/menu-06.png'><span>Brand</span>"
+                }
+            ]
+        }
+    },
+    "classify": {
+        "children":[
+            {
+                "visible": true,
+                "classifyKey": "2",
+                "pageSize": 8,
+                "style":{
+                    "--grid-template-columns":4
+                },
+                "title": {
+                    "visible": true,
+                    "html-zh": "<span>分类导航</span>",
+                    "html-en": "<span>Category navigation</span>"
+                },
+                "list": {
+                    "style": {},
+                    "class":[],
+                    "type": "inner",
+                    "pathKey": ["ID","KEY","name"],
+                    "path": "~/map?uniqueKey=${KEY}&categoryId=${ID}&searchText=${name}&searchType=3",
+                    "key-zh": ["IMAGE_URL","CATEGORY_NAME"],
+                    "key-en": ["IMAGE_URL","CATEGORY_EN"],
+                    "html-zh": "<div class='box'><img src='${IMAGE_URL}'><span>${CATEGORY_NAME}</span></div>",
+                    "html-en": "<div class='box'><img src='${IMAGE_URL}'><span>${CATEGORY_EN}</span></div>"
+                }
+            }
+        ]
+    }
+}

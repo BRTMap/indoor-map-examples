@@ -1,0 +1,52 @@
+:root {
+  --empty-parking-background: #f5f5f5;
+  --brand-list-background: #F4F5F9;
+  --home-background: #f4f5fa;
+  --home-heading: #dcb681;
+  --home-heading-line: #eee0ca;
+  .color-steps(@key, @color) {
+    @r: red(@color);
+    @g: green(@color);
+    @b: blue(@color);
+
+    --brt-@{key}: @color;
+    --brt-@{key}-rgb: ~"@{r}, @{g}, @{b}";
+    --brt-@{key}-100: lighten(@color, 40%);
+    --brt-@{key}-200: lighten(@color, 30%);
+    --brt-@{key}-300: lighten(@color, 20%);
+    --brt-@{key}-400: lighten(@color, 10%);
+    --brt-@{key}-500: @color;
+    --brt-@{key}-600: darken(@color, 10%);
+    --brt-@{key}-700: darken(@color, 20%);
+    --brt-@{key}-800: darken(@color, 30%);
+    --brt-@{key}-900: darken(@color, 40%);
+  }
+
+  .color-steps(primary, #b98149);
+  .color-steps(success, #19be6b);
+  .color-steps(warning, #f7923a);
+  .color-steps(error, #e71d33);
+  .color-steps(neutral, #8c8c8c);
+
+  --brt-font-family: "PingFang SC", "Helvetica Neue", Helvetica, "Hiragino Sans GB", Arial, sans-serif;
+  --brt-font-size: 14px;
+  --brt-radius-size: 8px;
+  --brt-spacing-size: 12px;
+  --brt-card-radius: var(--brt-radius-size);
+  --brt-modal-radius: var(--brt-radius-size);
+  --brt-button-size: 40px;
+  --brt-button-radius: 8px;
+  --brt-input-size: 40px;
+  --brt-input-radius: 8px;
+  --brt-box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+
+  --map-search-input-height: 45px;
+  --map-search-input-top: 12px;
+  --map-search-content-gap: 14px;
+  --map-search-content-top: calc(var(--map-search-input-top) + var(--map-search-input-height) + var(--map-search-content-gap));
+  --map-control-radius: 12px;
+  --map-control-bg: #ffffff;
+  --map-control-shadow: 0 0 8px rgba(102, 102, 102, 0.1);
+
+  --brt-loading-mask-bg: #FFFFFF;
+}
