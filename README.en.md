@@ -12,7 +12,7 @@
 
 With on-site positioning available, the [location module](src/brtmap/location/index.js) updates the marker and heading for the person using the phone. The [route planner](src/components/map-route-planning/Index.vue) can use that marker as the starting point. A staff dashboard showing multiple people by zone requires a separate [personnel positioning solution](https://brtbeacon.cn/next/solution/personnelLocation).
 
-The hospital example takes patients from a department directory to a clinic. The exhibition example lets visitors find a booth on their phone or plan a route at an entrance kiosk.
+Patients can find a clinic in the hospital directory. Exhibition visitors can look up a booth on their phone or plan a route at an entrance kiosk. Shoppers can find a store by brand and locate their parked car after shopping.
 
 ## Live demo
 
@@ -24,10 +24,13 @@ The hospital example takes patients from a department directory to a clinic. The
 
 ## Explore the repositories
 
+These three repositories are private. Sign in with a GitHub account that has access to view the source code.
+
 | Example | What you can learn |
 | --- | --- |
 | [Hospital wayfinding](https://github.com/BRTMap/hospital-indoor-navigation) | Filter departments by floor and open a clinic on the map |
 | [Exhibition wayfinding](https://github.com/BRTMap/exhibition-indoor-map) | Compare mobile booth search with the kiosk hall directory |
+| [Shopping mall navigation and store directory](https://github.com/BRTMap/mall-indoor-map) | Filter stores by floor or category, plan a walking route and find your car after shopping |
 
 ## Source guide
 

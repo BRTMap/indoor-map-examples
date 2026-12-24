@@ -12,7 +12,7 @@
 
 这里的**人员定位**指在地图上显示当前用户本人的位置。接入现场定位服务后，[定位模块](src/brtmap/location/index.js)接收手机的位置和朝向，[路线面板](src/components/map-route-planning/Index.vue)将“我的位置”作为可选起点。管理人员若需要查看多人分布或按区域查找员工，可另行接入[智石人员定位方案](https://brtbeacon.cn/next/solution/personnelLocation)。
 
-医院示例展示如何从科室目录定位到诊区。会展示例展示如何在手机上查找展位，或在入口导引屏上规划路线。
+在医院，患者可以按科室查找诊区。在展馆，观众可以用手机查找展位，或在入口导引屏上规划路线。在商场，顾客可以按品牌查找门店，购物后再用反向寻车功能找到停车位置。
 
 ## 线上体验
 
@@ -24,10 +24,13 @@
 
 ## 按场景查看源码
 
+以下三个场景仓库均为私有仓库，请使用已获授权的 GitHub 账号访问。
+
 | 选择示例 | 适合解决的问题 |
 | --- | --- |
 | [医院科室导航](https://github.com/BRTMap/hospital-indoor-navigation) | 从科室目录筛选楼层并定位到诊区 |
 | [会展地图与展位查找](https://github.com/BRTMap/exhibition-indoor-map) | 对比手机端展位搜索与导引屏展厅目录 |
+| [商场导航与品牌导购](https://github.com/BRTMap/mall-indoor-map) | 按楼层或业态筛选门店，规划到店路线，购物后反向寻车 |
 
 ## 源码入口
 
