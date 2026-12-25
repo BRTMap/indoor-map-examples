@@ -16,7 +16,7 @@ Patients can find a clinic in the hospital directory. Exhibition visitors can lo
 
 <p align="center">
   <strong>Mobile web app</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-map/index.html"><img src="docs/readme/qr/indoor-map.png" width="212" alt="Scan to open Indoor map and route planner"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/qr/indoor-map.png" width="212" alt="Scan to open Indoor map and route planner"></a><br>
   <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-map/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-map/index.html</a>
 </p>
 
@@ -71,114 +71,114 @@ Contact BRT for indoor mapping, positioning hardware or help integrating your ve
 - **Business email**　[jackray@brtbeacon.com](mailto:jackray@brtbeacon.com)
 - **WeCom**　Scan the code below or visit the [BRT contact page](https://brtbeacon.cn/next/business).
 
-<a href="https://brtbeacon.cn/next/business"><img src="docs/readme/wecom.png" width="168" alt="BRT customer service on WeCom"></a>
+<a href="https://brtbeacon.cn/next/business"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/wecom.png" width="168" alt="BRT customer service on WeCom"></a>
 
 ## Partners
 
 <table>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-01.png" width="72" alt="China Resources"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-02.jpg" width="110" alt="Intime Department Store"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-03.jpg" width="110" alt="Wanda Plaza"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-04.jpg" width="76" alt="Outlet"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-05.jpg" width="106" alt="OCT"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-06.jpg" width="110" alt="Guangzhou International Medicine Port"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-01.png" width="72" alt="China Resources"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-02.jpg" width="110" alt="Intime Department Store"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-03.jpg" width="110" alt="Wanda Plaza"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-04.jpg" width="76" alt="Outlet"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-05.jpg" width="106" alt="OCT"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-06.jpg" width="110" alt="Guangzhou International Medicine Port"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/onepark.png" width="110" alt="OnePark"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-08.jpg" width="96" alt="Joy City"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-09.jpg" width="110" alt="Vanke"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-10.jpg" width="88" alt="HaiYa Mega Mall"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-11.jpg" width="110" alt="The MixC"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-12.png" width="53" alt="Uniwalk"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/onepark.png" width="110" alt="OnePark"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-08.jpg" width="96" alt="Joy City"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-09.jpg" width="110" alt="Vanke"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-10.jpg" width="88" alt="HaiYa Mega Mall"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-11.jpg" width="110" alt="The MixC"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-12.png" width="53" alt="Uniwalk"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-13.jpg" width="103" alt="Little Socium"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-14.jpg" width="107" alt="S Square"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-15.jpg" width="54" alt="China South City"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-16.jpg" width="110" alt="Doowin"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-17.jpg" width="70" alt="C&amp;D Group"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-18.jpg" width="95" alt="V city"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-13.jpg" width="103" alt="Little Socium"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-14.jpg" width="107" alt="S Square"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-15.jpg" width="54" alt="China South City"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-16.jpg" width="110" alt="Doowin"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-17.jpg" width="70" alt="C&amp;D Group"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-18.jpg" width="95" alt="V city"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-19.jpg" width="72" alt="Hangzhou Tower 501"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-20.jpg" width="110" alt="Hometown"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-21.png" width="91" alt="Yiwu International Trade Market"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-22.jpg" width="91" alt="Sun Hung Kai Properties"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-23.png" width="110" alt="Times Square"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-24.png" width="91" alt="Guangzhou Railway Group"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-19.jpg" width="72" alt="Hangzhou Tower 501"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-20.jpg" width="110" alt="Hometown"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-21.png" width="91" alt="Yiwu International Trade Market"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-22.jpg" width="91" alt="Sun Hung Kai Properties"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-23.png" width="110" alt="Times Square"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-24.png" width="91" alt="Guangzhou Railway Group"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/shanghai-metro.png" width="91" alt="Shanghai Metro"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-26.png" width="93" alt="Haikou Meilan International Airport"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-27.png" width="58" alt="Qingdao Jiaodong International Airport"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-28.png" width="91" alt="Changsha Huanghua International Airport"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/shenzhen-metro.png" width="110" alt="Shenzhen Metro"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-30.png" width="91" alt="China Academy of Railway Sciences"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/shanghai-metro.png" width="91" alt="Shanghai Metro"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-26.png" width="93" alt="Haikou Meilan International Airport"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-27.png" width="58" alt="Qingdao Jiaodong International Airport"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-28.png" width="91" alt="Changsha Huanghua International Airport"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/shenzhen-metro.png" width="110" alt="Shenzhen Metro"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-30.png" width="91" alt="China Academy of Railway Sciences"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-31.png" width="109" alt="Chengdu Railway Bureau"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/nanning-airport.png" width="110" alt="Nanning Wuxu International Airport"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-33.jpg" width="110" alt="Wuhan Railway Bureau"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-34.png" width="110" alt="Jinke Zhihuigu"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-35.jpg" width="91" alt="Singapore Changi Airport"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-36.png" width="110" alt="Cloud Park"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-31.png" width="109" alt="Chengdu Railway Bureau"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/nanning-airport.png" width="110" alt="Nanning Wuxu International Airport"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-33.jpg" width="110" alt="Wuhan Railway Bureau"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-34.png" width="110" alt="Jinke Zhihuigu"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-35.jpg" width="91" alt="Singapore Changi Airport"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-36.png" width="110" alt="Cloud Park"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/xian-olympic.png" width="110" alt="Xi’an Olympic Sports Center"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-38.png" width="110" alt="Yantai Bajiaowan International Convention and Exhibition Center"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-39.png" width="110" alt="CHINAPLAS 2023"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/shenzhen-world.png" width="110" alt="Shenzhen World Exhibition and Convention Center"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-41.png" width="110" alt="Chengdu Cultural Center"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-42.png" width="110" alt="South China Book Festival"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/xian-olympic.png" width="110" alt="Xi’an Olympic Sports Center"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-38.png" width="110" alt="Yantai Bajiaowan International Convention and Exhibition Center"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-39.png" width="110" alt="CHINAPLAS 2023"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/shenzhen-world.png" width="110" alt="Shenzhen World Exhibition and Convention Center"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-41.png" width="110" alt="Chengdu Cultural Center"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-42.png" width="110" alt="South China Book Festival"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-43.png" width="110" alt="Central Hospital of Jinzhou"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-44.png" width="110" alt="Mianyang Central Hospital"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-45.png" width="110" alt="The First Hospital of Lanzhou University"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-46.png" width="110" alt="Hunan Cancer Hospital"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/jinan-hospital.png" width="110" alt="Jinan Central Hospital"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-48.png" width="110" alt="Cangnan County People’s Hospital"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-43.png" width="110" alt="Central Hospital of Jinzhou"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-44.png" width="110" alt="Mianyang Central Hospital"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-45.png" width="110" alt="The First Hospital of Lanzhou University"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-46.png" width="110" alt="Hunan Cancer Hospital"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/jinan-hospital.png" width="110" alt="Jinan Central Hospital"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-48.png" width="110" alt="Cangnan County People’s Hospital"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-49.png" width="110" alt="Shidong Hospital, Yangpu, Shanghai"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-50.png" width="110" alt="Haining Hospital of Traditional Chinese Medicine"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-51.png" width="110" alt="Tiantai County People’s Hospital"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-52.png" width="110" alt="Yulin Rehabilitation Hospital"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-53.png" width="110" alt="Zhoushan Hospital"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-54.png" width="110" alt="Yangpu Hospital of Traditional Chinese Medicine, Shanghai"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-49.png" width="110" alt="Shidong Hospital, Yangpu, Shanghai"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-50.png" width="110" alt="Haining Hospital of Traditional Chinese Medicine"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-51.png" width="110" alt="Tiantai County People’s Hospital"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-52.png" width="110" alt="Yulin Rehabilitation Hospital"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-53.png" width="110" alt="Zhoushan Hospital"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-54.png" width="110" alt="Yangpu Hospital of Traditional Chinese Medicine, Shanghai"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-55.png" width="110" alt="Dongsheng District People’s Hospital"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-56.png" width="110" alt="Anhui No. 2 Provincial People’s Hospital"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-57.png" width="110" alt="Y-SOFT"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-58.jpg" width="91" alt="Smart Heart"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-59.png" width="102" alt="City University of Hong Kong"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-60.png" width="76" alt="The Hong Kong Polytechnic University"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-55.png" width="110" alt="Dongsheng District People’s Hospital"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-56.png" width="110" alt="Anhui No. 2 Provincial People’s Hospital"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-57.png" width="110" alt="Y-SOFT"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-58.jpg" width="91" alt="Smart Heart"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-59.png" width="102" alt="City University of Hong Kong"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-60.png" width="76" alt="The Hong Kong Polytechnic University"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/tongji.png" width="110" alt="Tongji University"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-62.png" width="110" alt="Infinitus"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-63.png" width="110" alt="Keytop"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-64.png" width="93" alt="Hikvision"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-65.png" width="91" alt="HC360"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-66.png" width="91" alt="NVC Lighting"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/tongji.png" width="110" alt="Tongji University"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-62.png" width="110" alt="Infinitus"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-63.png" width="110" alt="Keytop"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-64.png" width="93" alt="Hikvision"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-65.png" width="91" alt="HC360"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-66.png" width="91" alt="NVC Lighting"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-67.png" width="110" alt="AKE"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-68.png" width="110" alt="Fujica"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-69.png" width="91" alt="Gree"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-70.png" width="96" alt="Boosted Goal"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-71.png" width="91" alt="Dahua"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-72.png" width="91" alt="PwC"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-67.png" width="110" alt="AKE"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-68.png" width="110" alt="Fujica"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-69.png" width="91" alt="Gree"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-70.png" width="96" alt="Boosted Goal"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-71.png" width="91" alt="Dahua"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-72.png" width="91" alt="PwC"></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-73.png" width="91" alt="Reformer"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-74.jpg" width="91" alt="Huawei"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/baidu.png" width="80" alt="Baidu"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/china-telecom.png" width="110" alt="China Telecom"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-77.png" width="110" alt="China Unicom"></td>
-    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/alibaba.png" width="91" alt="Alibaba"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-73.png" width="91" alt="Reformer"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-74.jpg" width="91" alt="Huawei"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/baidu.png" width="80" alt="Baidu"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/china-telecom.png" width="110" alt="China Telecom"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/brand-77.png" width="110" alt="China Unicom"></td>
+    <td align="center" valign="middle" width="16%"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/partners/alibaba.png" width="91" alt="Alibaba"></td>
   </tr>
 </table>
 
