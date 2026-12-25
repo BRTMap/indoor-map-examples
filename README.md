@@ -6,7 +6,7 @@
 
 **从“我在哪一层”到“怎么走到目的地”**，这个 Vue 3 移动端示例用 BRT JavaScript SDK 把室内定位接入路线规划。地图随手机定位更新位置、楼层和朝向。搜索店铺或公共设施后，可以从当前位置出发，也可以另选起点，规划跨楼层路线。
 
-[重庆智石网络科技有限公司](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石导航 H5 版](https://brtbeacon.cn/next/nav_h5)。
+[智石科技](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石导航 H5 版](https://brtbeacon.cn/next/nav_h5)。
 
 ## 人员定位和室内导航如何配合？
 
