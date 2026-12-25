@@ -1,6 +1,4 @@
-[![智石科技 · 西安奥体中心室内外导航](docs/readme/cover.webp)](https://brtbeacon.cn/)
-
-# Vue 3 室内地图、室内定位与室内导航 · BRT
+# Vue 3 室内地图、室内定位与室内导航.智石科技
 
 简体中文 · [English](README.en.md)　·　[智石科技官网](https://brtbeacon.cn/)
 

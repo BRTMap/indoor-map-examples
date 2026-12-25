@@ -1,6 +1,4 @@
-[![BRT indoor and outdoor wayfinding at Xi’an Olympic Sports Center](docs/readme/cover.webp)](https://brtbeacon.cn/)
-
-# Indoor maps, indoor positioning and navigation with Vue 3 · BRT
+# Indoor maps, indoor positioning and navigation with Vue 3.智石科技
 
 [简体中文](README.md) · English　·　[Official website](https://brtbeacon.cn/)
 
