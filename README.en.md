@@ -1,4 +1,4 @@
-# Indoor maps, indoor positioning and navigation with Vue 3.智石科技
+# Indoor maps, indoor positioning and navigation with Vue 3.智石科技(BRT)
 
 [简体中文](README.md) · English　·　[Official website](https://brtbeacon.cn/)
 
