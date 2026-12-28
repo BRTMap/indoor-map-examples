@@ -63,15 +63,11 @@ npm run dev
 
 在工程目录执行 `npm run build` 生成 `dist/`，运行 `npm run preview` 预览构建结果。
 
-## 商务联系方式
+## 联系方式
 
-如需室内地图制作、定位设备选型或项目接入支持，请联系智石科技。
+如需室内地图制作、跨楼层路网配置或现场定位接入，请邮件联系 [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20-%20Indoor%20Mapping%20Inquiry)，或用微信扫描下方二维码添加好友。添加时请备注 **BRTMap + 项目类型**，例如「BRTMap 展馆导览」。
 
-- **客服热线**　4000-999-023（周一至周五 9:00–18:00，北京时间）
-- **商务邮箱**　[jackray@brtbeacon.com](mailto:jackray@brtbeacon.com)
-- **企业微信**　扫描下方二维码，或访问[智石科技商务咨询页面](https://brtbeacon.cn/next/business)。
-
-<a href="https://brtbeacon.cn/next/business"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/wecom.png" width="168" alt="智石科技企业微信客服"></a>
+<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="微信添加好友二维码" width="240" />
 
 ## 合作品牌
 
