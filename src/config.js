@@ -56,10 +56,6 @@ const Config = {
         onlineVoiceURL: "//map-sdk.brtmap.com",
       },
     },
-    // AR导航
-    arNavi: {
-      sdk: () => `${rootURL}/sdk/ar-navi/beta/brtmap.arnavi.min.js`,
-    },
     // debug log
     debuglog: {
       sdk: (version = "latest") => {

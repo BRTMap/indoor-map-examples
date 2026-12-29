@@ -1,6 +1,6 @@
 <template>
   <div class="find-car-page" :class="{ 'keyboard-open': keyboardVisible }">
-    <header class="page-header">
+    <header class="page-header" :inert="view !== 'home'">
       <button
         type="button"
         class="icon-button"
@@ -12,7 +12,7 @@
       <h1>{{ t({ zh: "停车寻车", en: "Find Car" }) }}</h1>
     </header>
 
-    <main class="page-body">
+    <main class="page-body" :inert="view !== 'home'">
       <section class="overview-band">
         <div>
           <span>{{ t({ zh: "剩余空车位", en: "Empty parking spaces" }) }}</span>
@@ -43,6 +43,7 @@
                 ? t({ zh: "例：渝A00000", en: "e.g. A00000" })
                 : t({ zh: "例：A001", en: "e.g. A001" })
             }}
+            <span v-if="queryType === 'plate'"> · {{ t({ zh: "模拟查询", en: "Demo lookup" }) }}</span>
           </p>
           <div class="code-input" :style="{ '--code-length': inputLength }">
             <button
@@ -70,7 +71,7 @@
           <button
             type="submit"
             class="primary-button"
-            :disabled="!currentValue || searching"
+            :disabled="(queryType === 'space' && !currentValue) || searching"
           >
             {{
               searching
@@ -138,14 +139,14 @@
             <button
               type="button"
               class="result-row"
-              @click="selectResult(item)"
+              @click="navigateToCar(item)"
             >
               <span class="result-icon">
-                <img :src="item.imgUrl || findCarIcon" alt="" />
+                <img :class="{ 'result-photo': item.imgUrl }" :src="item.imgUrl || findCarIcon" alt="" />
               </span>
               <span class="result-content">
                 <strong>{{ getResultName(item) }}</strong>
-                <small>{{ getResultLocation(item) }}</small>
+                <small><span>{{ getParkName(item) }}</span><span>{{ getSpaceLocation(item) }}</span></small>
               </span>
             </button>
           </li>
@@ -169,7 +170,7 @@
         <h1>{{ t({ zh: "车辆详情", en: "Vehicle Details" }) }}</h1>
       </header>
       <main class="detail-body">
-        <div class="vehicle-visual">
+        <div class="vehicle-visual" :class="{ 'has-photo': selectedCar.imgUrl }">
           <img :src="selectedCar.imgUrl || findCarIcon" alt="" />
           <span>{{
             selectedCar.plateNo || t({ zh: "已找到车辆", en: "Vehicle found" })
@@ -230,7 +231,10 @@ import { computed, onActivated, ref } from "vue";
 import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
 import i18n from "@/i18n";
-import { getParkedCars, getParkingSpaces } from "@/api";
+import { getParkingSpaces } from "@/api";
+import { getParkingSpacesFromMap } from "@/api/snapshot";
+import { createDemoCarSearch } from "./demoCars";
+import parkingPreview from "./parking-preview.png";
 import { useAppStore, useFindCarStore } from "@/pinia";
 import CustomKeyboard from "@/components/custom-keyboard/Index.vue";
 import findCarIcon from "@/assets/home/menu-05.png";
@@ -258,7 +262,7 @@ const remainingSpaces = ref("--");
 const view = ref("home");
 const results = ref([]);
 const selectedCar = ref(null);
-const detailFromResults = ref(false);
+const searchCars = createDemoCarSearch();
 const message = ref("");
 let messageTimer = null;
 
@@ -367,10 +371,10 @@ const normalizeSpace = (item = {}) => ({
 
 const search = async () => {
   const keyword = currentValue.value.trim();
-  if (!keyword || searching.value) return;
+  if (searching.value || (!keyword && queryType.value === "space")) return;
   closeKeyboard();
   const productId = getFindCarProductId();
-  if (!productId) {
+  if (!productId && queryType.value === "space") {
     showMessage(
       t({ zh: "未找到寻车产品配置", en: "Find-car product is unavailable" }),
     );
@@ -381,9 +385,8 @@ const search = async () => {
   try {
     let items = [];
     if (queryType.value === "plate") {
-      const response = await getParkedCars(productId, keyword);
-      const source = response?.result;
-      items = source ? (Array.isArray(source) ? source : [source]) : [];
+      const spaces = await getParkingSpacesFromMap(appStore.project.building.id);
+      items = searchCars(keyword, spaces).map(car => ({ ...car, imgUrl: parkingPreview }));
     } else {
       const response = await getParkingSpaces(productId);
       items = (response?.result || [])
@@ -397,13 +400,15 @@ const search = async () => {
 
     if (!items.length) {
       results.value = [];
+      view.value = "results";
       return;
     }
 
     findCarStore.addHistory(queryType.value, keyword);
     results.value = items;
     if (queryType.value === "plate" && items.length === 1) {
-      openDetail(items[0], false);
+      selectedCar.value = items[0];
+      view.value = "detail";
     } else if (queryType.value === "space" && items.length === 1) {
       navigateToCar(items[0]);
     } else {
@@ -434,31 +439,15 @@ const getResultKey = (item = {}) =>
     .join("-");
 const getResultName = (item = {}) =>
   item.plateNo || item.spaceNo || normalizePoi(item).NAME || "--";
-const getResultLocation = (item = {}) => {
-  const poi = normalizePoi(item);
-  const parkName =
-    i18n.global.locale === "en"
-      ? item.parkNameEn || appStore.project?.nameEn
-      : item.parkName || appStore.project?.name;
-  return [parkName, item.floorName || poi.FLOOR_NAME, item.spaceNo]
-    .filter(Boolean)
-    .join(" · ");
-};
+const getParkName = (item) => i18n.global.locale === "en"
+  ? item.parkNameEn || appStore.project?.nameEn
+  : item.parkName || appStore.project?.building?.name;
+const getSpaceLocation = (item) =>
+  [item.floorName || normalizePoi(item).FLOOR_NAME, item.spaceNo].filter(Boolean).join(" · ");
+const getResultLocation = (item) =>
+  [getParkName(item), getSpaceLocation(item)].filter(Boolean).join(" · ");
 
-const openDetail = (item, fromResults) => {
-  selectedCar.value = item;
-  detailFromResults.value = fromResults;
-  view.value = "detail";
-};
-
-const selectResult = (item) => {
-  if (queryType.value === "plate") openDetail(item, true);
-  else navigateToCar(item);
-};
-
-const closeDetail = () => {
-  view.value = detailFromResults.value ? "results" : "home";
-};
+const closeDetail = () => { view.value = "home"; };
 
 const formatTime = (value) => {
   const date = new Date(value);
@@ -855,6 +844,7 @@ onActivated(() => {
 
 .result-icon {
   height: 88px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -864,6 +854,13 @@ onActivated(() => {
     width: 64px;
     height: 64px;
     object-fit: contain;
+  }
+
+  .result-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 }
 
@@ -887,9 +884,18 @@ onActivated(() => {
   }
 
   small {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
     color: #777777;
     font-size: 12px;
     line-height: 17px;
+
+    span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    span:last-child { flex: none; }
   }
 }
 
@@ -911,6 +917,28 @@ onActivated(() => {
     width: 92px;
     height: 92px;
     object-fit: contain;
+  }
+
+  &.has-photo {
+    position: relative;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    span {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 32px 12px 16px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+    }
   }
 }
 

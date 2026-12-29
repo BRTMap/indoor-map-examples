@@ -13,6 +13,12 @@ function read(name) {
   return cache.get(name);
 }
 
+export async function getParkingSpacesFromMap(buildingId) {
+  const { all } = await read('places');
+  return all.filter(poi => poi.BUILDING_ID === buildingId && /^1106/.test(poi.CATEGORY_ID))
+    .map(poi => ({ spaceNo: poi.NAME, poi }));
+}
+
 export async function getProject() {
   const project = await read('project');
   if (project.code !== 0 || !project.result?.building?.id) throw new Error('本地项目数据不完整');

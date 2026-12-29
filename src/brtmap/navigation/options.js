@@ -29,22 +29,16 @@ export function getOnlineNavigationOptions(settings = {}) {
 }
 
 export function getOnlineNavigationCamera(settings, options, map) {
-  if (options.type === "ar") {
-    return {
-      zoom: options.zoom || settings.initZoom || 20,
-      pitch: 1,
-    };
-  }
-
   return {
     zoom: settings.initZoom ?? options.zoom ?? map?.getZoom?.(),
     pitch: settings.initPitch ?? options.pitch ?? map?.getPitch?.(),
   };
 }
 
-export function startOnlineNavigation(navigation, settings, simulate, mode) {
-  if (simulate) {
-    if (settings.simulateInertanceSpeed !== undefined) navigation.inertanceSpeed = settings.simulateInertanceSpeed;
-    navigation.simulate?.();
-  } else navigation.startNavi?.(mode === 'drive' ? 2 : 1);
+export function startSimulation(navigation, settings = {}) {
+  if (settings.simulateInertanceSpeed !== undefined) {
+    navigation.inertanceSpeed = settings.simulateInertanceSpeed;
+  }
+  if (typeof navigation.startNavi === 'function') navigation.startNavi(3);
+  else navigation.simulate();
 }

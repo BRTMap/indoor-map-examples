@@ -6,18 +6,16 @@
     :class="{ hidden: bottomStore.hideControls }"
   >
     <ul>
-      <li
-        v-if="menu.language.visible && languageCount > 1"
-        @click="changeLanguage"
-      >
-        <template v-if="locale === 'en'">
-          <i class="brt-icon brt-zhongwen"></i>
-          <span>CN</span>
-        </template>
-        <template v-else>
-          <i class="brt-icon brt-EN1"></i>
-          <span>EN</span>
-        </template>
+      <li v-if="menu.language.visible" class="language-item">
+        <button
+          type="button"
+          :aria-label="locale === 'en' ? '切换为中文 (CN)' : 'Switch to English (EN)'"
+          :lang="locale === 'en' ? 'zh' : 'en'"
+          @click="changeLanguage"
+        >
+          <i :class="['brt-icon', locale === 'en' ? 'brt-zhongwen' : 'brt-EN1']" aria-hidden="true"></i>
+          <span>{{ locale === "en" ? "CN" : "EN" }}</span>
+        </button>
       </li>
       <li v-if="menu.viewMode.visible" @click="changeViewMode">
         <template v-if="currentViewMode === '2D'">
@@ -68,13 +66,12 @@
 
 <script setup>
 import PageError from "@/components/page-error/Index.vue";
-import { computed, onUnmounted, ref } from "vue";
+import { computed, onUnmounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import Config from "@/config";
 import i18n from "@/i18n";
 import { navigateToWechatMiniProgram } from '@/modules/share/context';
 import { mapReady } from "@/brtmap";
-import { useAppStore } from "@/pinia";
 import { bottomStore } from "@/stores/bottomStore";
 
 const props = defineProps({
@@ -101,7 +98,6 @@ const props = defineProps({
 });
 
 const router = useRouter();
-const appStore = useAppStore();
 const menuVisible = ref(true);
 const currentViewMode = ref("3D");
 const message = ref("");
@@ -123,10 +119,6 @@ const menu = computed(() => ({
   shared: { ...props.shared, ...customMenu.value.shared },
   children: customMenu.value.children || props.children,
 }));
-const languageCount = computed(() => {
-  const languages = appStore.project?.languages;
-  return Array.isArray(languages) && languages.length ? languages.length : 2;
-});
 
 const messageIsError = ref(false);
 const showMessage = (content, isError = false) => {
@@ -139,10 +131,17 @@ const showMessage = (content, isError = false) => {
 };
 
 const changeLanguage = () => {
-  const next = locale.value === "en" ? "zh" : "en";
-  i18n.global.locale = next;
-  mapInstance?.setLanguage?.(next === "en" ? "en" : "zh-CN");
+  i18n.global.locale = locale.value === "en" ? "zh" : "en";
 };
+
+const syncMapLanguage = () => {
+  const language = locale.value === "en" ? "en" : "zh-CN";
+  if (mapInstance?.getLanguage?.() !== language) {
+    mapInstance?.setLanguage?.(language);
+  }
+};
+
+watch(locale, syncMapLanguage);
 
 const changeViewMode = () => {
   currentViewMode.value = currentViewMode.value === "3D" ? "2D" : "3D";
@@ -203,6 +202,7 @@ const onItemClick = async (item) => {
 
 mapReady((map) => {
   mapInstance = map;
+  syncMapLanguage();
   currentViewMode.value = map.getViewMode?.() || "3D";
 });
 
@@ -278,11 +278,12 @@ defineExpose({
       display: none;
     }
 
-    &:active {
+    &:not(.language-item):active {
       background: rgba(153, 153, 153, 0.1);
     }
 
-    > .brt-icon {
+    > .brt-icon,
+    > button > .brt-icon {
       font-size: 20px;
     }
 
@@ -291,11 +292,38 @@ defineExpose({
       max-height: 24px;
     }
 
-    > span:not(.svg-icon) {
+    > span:not(.svg-icon),
+    > button > span {
       font-size: 10px;
       font-weight: 500;
       line-height: 14px;
       white-space: nowrap;
+    }
+  }
+
+  .language-item {
+    padding: 0;
+
+    > button {
+      display: flex;
+      align-self: stretch;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+      }
     }
   }
 

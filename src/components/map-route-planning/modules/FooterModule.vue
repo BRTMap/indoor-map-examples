@@ -25,18 +25,10 @@
             <small>{{ option.distance }}</small>
           </button>
         </div>
-        <button type="button" class="simulate" @click="$emit('navi', 'simulate')">
+        <button type="button" class="simulate" :disabled="planning" @click="$emit('simulate')">
+          <i class="brt-icon brt-nav" aria-hidden="true"></i>
           <span>{{ t({ zh: "模拟导航", en: "Simulate navigation" }) }}</span>
-          <i class="brt-icon brt-nav"></i>
         </button>
-        <div v-if="navigationEnabled" class="nav-buttons">
-          <button v-if="routeMode === 'walk'" type="button" class="nav vr" @click="$emit('navi', 'ar')">
-            {{ t({ zh: "AR导航", en: "AR navigation" }) }}
-          </button>
-          <button type="button" class="nav" @click="$emit('navi', routeMode)">
-            {{ routeMode === "drive" ? t({ zh: "车行导航", en: "Driving navigation" }) : t({ zh: "步行导航", en: "Walking navigation" }) }}
-          </button>
-        </div>
       </div>
     </div>
   </transition>
@@ -66,8 +58,6 @@ defineProps({
   },
   footerVisible: Boolean,
   planning: Boolean,
-  routeMode: String,
-  navigationEnabled: Boolean,
   routeOptionKey: String,
   routeOptions: {
     type: Array,
@@ -84,7 +74,7 @@ defineProps({
   },
 });
 
-const emit = defineEmits(["navi", "route-option", "height-change"]);
+const emit = defineEmits(["simulate", "route-option", "height-change"]);
 </script>
 
 <style scoped lang="less">
@@ -100,10 +90,20 @@ const emit = defineEmits(["navi", "route-option", "height-change"]);
     &.active { background: #ffffff; color: var(--brt-primary); strong, small { color: inherit; } }
   }
 }
-.route-planning-footer .simulate { width: 100%; height: 48px; display: flex; align-items: center; padding: 0 12px; border: 0; background: transparent; color: #666666; font-size: 13px; > span { flex: 1; text-align: left; } > .brt-icon { font-size: 20px; } }
-.route-planning-footer .nav-buttons { display: flex; gap: 8px; margin: 0 12px 20px; }
-.route-planning-footer .nav { flex: 1; height: 50px; border: 0; border-radius: 12px; background: var(--brt-primary-gradient-bg, var(--brt-primary)); color: #ffffff; font-size: 18px; font-weight: 600;
-  &.vr { border: 1px solid var(--brt-primary); background: #ffffff; color: var(--brt-primary); }
+.route-planning-footer .simulate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: calc(100% - 24px);
+  height: 50px;
+  margin: 14px 12px max(20px, env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 12px;
+  background: var(--brt-primary-gradient-bg, var(--brt-primary));
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
 }
 .fade-slide-enter-active, .fade-slide-leave-active { transition: transform 0.2s ease; }
 .fade-slide-bottom.fade-slide-enter-from, .fade-slide-bottom.fade-slide-leave-to { transform: translateY(100%); }

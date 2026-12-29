@@ -3,11 +3,6 @@
     v-show="visible"
     class="brtcc-map-navi"
   >
-    <div
-      v-show="isARNavigating"
-      ref="arLiveRef"
-      class="ar-live"
-    />
     <transition name="map-navi-slide-down">
       <section
         v-show="headerVisible"
@@ -35,7 +30,6 @@
             class="loading"
           />
           <button
-            v-if="isSimulating"
             type="button"
             class="voice-speed"
             @click="cycleVoiceSpeed"
@@ -101,14 +95,13 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import i18n from "@/i18n";
 import { useAppStore } from "@/pinia";
-import { locationReady, setLocateMarkerVisible } from "@/brtmap/location";
+import { setLocateMarkerVisible } from "@/brtmap/location";
 import { mapReady, mapSetting } from "@/brtmap/map";
-import { $route, fitRouteBounds, setStartMarkerVisible } from "@/brtmap/map/route";
+import { $route, setStartMarkerVisible } from "@/brtmap/map/route";
 import { applyNavigationSettings, createNavigation, destroyNavigation, navMarker, navigationReady } from "@/brtmap/navigation";
-import { createARNavi } from "@/brtmap/navigation/ar-navi";
 import { bottomStore } from "@/stores/bottomStore";
 import navWalk from "@/assets/map/nav-normal.png";
-import { getOnlineNavigationCamera, hasNavigationMode, startOnlineNavigation } from '@/brtmap/navigation/options';
+import { getOnlineNavigationCamera, startSimulation } from '@/brtmap/navigation/options';
 
 const appStore = useAppStore();
 const visible = ref(false);
@@ -123,29 +116,23 @@ const mapFollowing = ref(true);
 const progress = ref(0);
 const navOptions = ref(null);
 const navPoint = ref(null);
-const isSimulating = ref(false);
-const isARNavigating = ref(false);
 const instructionIconFailed = ref(false);
-const arLiveRef = ref(null);
 
 let map = null;
 let navigation = null;
 let followingTimer = null;
+let startTimer = null;
 let lastHeading = null;
-let hasDeviceHeading = false;
 let startPoint = null;
 let endPoint = null;
 let indoorRouteParams = null;
 let stops = [];
-let navType = null;
 let navMode = null;
-let keepRouteDirection = false;
 let navZoom = null;
 let navStartedAt = 0;
 let passedDistance = 0;
 let pendingStartOptions = null;
 let navigationCompleted = false;
-let arNavigation = null;
 
 const locale = computed(() => i18n.global.locale);
 const text = computed(() => locale.value === "en" ? {
@@ -190,14 +177,10 @@ function resumeFollowing() {
   if (navPoint.value) followPoint(navPoint.value);
 }
 
-function usesDeviceHeading() {
-  return navMode === "walk" && navType !== "simulate" && !keepRouteDirection;
-}
-
 function followPoint(point) {
   if (!map || !point || !mapFollowing.value) return;
   map.jumpTo?.({ center: point, ...(navZoom != null ? { zoom: navZoom } : {}) });
-  if (!usesDeviceHeading() && Number.isFinite(Number(point.angle)) && lastHeading !== point.angle) {
+  if (Number.isFinite(Number(point.angle)) && lastHeading !== point.angle) {
     lastHeading = point.angle;
     map.easeTo?.({ heading: point.angle });
   }
@@ -207,16 +190,12 @@ function onNav(point) {
   navPoint.value = point;
   followPoint(point);
   navMarker?.setCoords?.(point, "all");
-  if (!usesDeviceHeading() || !hasDeviceHeading) {
-    navMarker?.setAngle?.(point.angle);
-  }
-  arNavigation?.locateAnalyze?.(point);
+  navMarker?.setAngle?.(point.angle);
 }
 
 function onMessage(nextMessage) {
   instructionIconFailed.value = false;
   message.value = { ...nextMessage, image: nextMessage.image || null };
-  arNavigation?.messageAnalyze?.(nextMessage);
   if (!navPoint.value || !navigation) return;
   const total = navigation.getRouteTotalDistance?.(navPoint.value);
   if (!total?.totalDistance) return;
@@ -245,34 +224,13 @@ function clearState() {
   progress.value = 0;
   passedDistance = 0;
   lastHeading = null;
-  hasDeviceHeading = false;
   navStartedAt = 0;
-  navType = null;
   navMode = null;
-  keepRouteDirection = false;
-  isSimulating.value = false;
-  isARNavigating.value = false;
   navMarker?.clear?.();
   bottomStore.reset('map-navi');
 }
 
-async function openARNavigation(options) {
-  await nextTick();
-  arNavigation = arNavigation || await createARNavi(arLiveRef.value);
-  const routes = Array.isArray(options.indoorRoutes) ? options.indoorRoutes : [options.indoorRoutes];
-  const routeEnd = routes[routes.length - 1]?.end || options.endPoint;
-  const mercator = map?.lngLatToMercator?.(routeEnd) || {};
-  arNavigation.resize?.();
-  arNavigation.open?.();
-  arNavigation.setEndCoords?.({ ...mercator, ...routeEnd });
-}
-
-function closeARNavigation() {
-  arNavigation?.close?.();
-}
-
 function onEnded() {
-  const endedType = navType;
   const payload = {
     startPoi: navOptions.value?.startPoi,
     endPoi: navOptions.value?.endPoi,
@@ -281,20 +239,15 @@ function onEnded() {
     mode: navMode,
   };
   navigationCompleted = true;
-  closeARNavigation();
   setLocateMarkerVisible(true);
   setStartMarkerVisible(true);
   clearState();
-  if (endedType !== "simulate") fitRouteBounds();
-  const eventName = endedType === "simulate" ? "map-navi.simulation-ended" : "map-navi.ended";
-  window.dispatchEvent(new CustomEvent(eventName, { detail: payload }));
+  window.dispatchEvent(new CustomEvent("map-navi.simulation-ended", { detail: payload }));
   hide();
 }
 
 function onExit() {
   if (navigationCompleted) return;
-  arNavigation?.exit?.();
-  closeARNavigation();
   setLocateMarkerVisible(true);
   setStartMarkerVisible(true);
   clearState();
@@ -302,10 +255,8 @@ function onExit() {
   window.dispatchEvent(new CustomEvent("map-navi.exit"));
 }
 
-async function startNavi(options = {}) {
-  if (!options.indoorRoutes) return;
-  const mode = options.mode === 'drive' ? 'drive' : 'walk';
-  if (options.type !== 'simulate' && !hasNavigationMode(appStore.locateNavigate, mode)) return;
+function startNavi(options = {}) {
+  if (options.type !== "simulate" || !options.indoorRoutes) return;
   setLocateMarkerVisible(false);
   map?.setVisibilityMode?.("always");
   if (!navigation) {
@@ -319,10 +270,6 @@ async function startNavi(options = {}) {
   pendingStartOptions = null;
   navOptions.value = options;
   navigationCompleted = false;
-  navType = options.type;
-  hasDeviceHeading = false;
-  isSimulating.value = options.type === "simulate";
-  isARNavigating.value = options.type === "ar";
   navMode = options.mode === "drive" ? "drive" : "walk";
   startPoint = options.startPoint;
   endPoint = options.endPoint;
@@ -333,14 +280,12 @@ async function startNavi(options = {}) {
   voiceStatus.value = navigation.voice;
   if (settings.voiceSpeed !== undefined) voiceSpeed.value = settings.voiceSpeed;
   else navigation.voiceSpeed = voiceSpeed.value;
-  keepRouteDirection = settings.keepRouteDirection === true;
   const camera = getOnlineNavigationCamera(settings, options, map);
   navZoom = camera.zoom;
   navMarker?.setMode?.(navMode);
   navMarker?.setLanguage?.(locale.value);
   navigation.routeAnalyze?.(options.indoorRoutes);
   navigation.outdoorRouteAnalyze?.(options.outdoorRoutes);
-  if (isARNavigating.value) await openARNavigation(options);
   setStartMarkerVisible(false);
   map?.setFloorMode?.("single");
   map?.easeTo?.({ center: startPoint, ...Object.fromEntries(Object.entries(camera).filter(([, value]) => value != null)) });
@@ -352,10 +297,9 @@ async function startNavi(options = {}) {
   mapFollowing.value = true;
   navStartedAt = Date.now();
   updateFooterHeight();
-  window.dispatchEvent(new CustomEvent("map-navi.start", { detail: { type: navType } }));
-  window.setTimeout(() => {
-    startOnlineNavigation(navigation, settings, navType === 'simulate', navMode);
-  }, 500);
+  window.dispatchEvent(new CustomEvent("map-navi.start", { detail: { type: "simulate" } }));
+  window.clearTimeout(startTimer);
+  startTimer = window.setTimeout(() => startSimulation(navigation, settings), 500);
 }
 
 function exitNavi() {
@@ -375,22 +319,14 @@ function cycleVoiceSpeed() {
 }
 
 function show(options) {
-  map?.setVisibilityMode?.("always");
-  if (options?.indoorRoutes) {
-    window.dispatchEvent(new CustomEvent("map-navi.prepare", { detail: { type: options.type } }));
-    startNavi(options);
-  }
-  else {
-    visible.value = true;
-    headerVisible.value = true;
-    footerVisible.value = true;
-    updateFooterHeight();
-  }
+  if (options?.type !== "simulate" || !options.indoorRoutes) return;
+  window.dispatchEvent(new CustomEvent("map-navi.prepare", { detail: { type: "simulate" } }));
+  startNavi(options);
 }
 
 function hide() {
-  closeARNavigation();
-  isARNavigating.value = false;
+  window.clearTimeout(startTimer);
+  pendingStartOptions = null;
   visible.value = false;
   headerVisible.value = false;
   footerVisible.value = false;
@@ -422,17 +358,6 @@ onMounted(() => {
     map?._renderer?.renderer?.domElement?.addEventListener("touchmove", pause, { passive: true });
     map?._renderer?.renderer?.domElement?.addEventListener("mousemove", pause, { passive: true });
   });
-  locationReady((location) => {
-    location?.on?.("location", (point) => { if (visible.value) navigation?.locateAnalyze?.(point); });
-    location?.on?.("compass", (angle) => {
-      if (!visible.value) return;
-      navigation?.compassAnalyze?.(angle);
-      if (usesDeviceHeading() && Number.isFinite(angle)) {
-        hasDeviceHeading = true;
-        navMarker?.setAngle?.(angle);
-      }
-    });
-  });
   navigationReady((instance) => {
     navigation = instance;
     if (pendingStartOptions) startNavi(pendingStartOptions);
@@ -441,7 +366,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.clearTimeout(followingTimer);
-  closeARNavigation();
+  window.clearTimeout(startTimer);
   destroyNavigation();
   bottomStore.reset('map-navi');
 });
@@ -459,7 +384,6 @@ defineExpose({
 
 <style lang="less">
 .brtcc-map-navi { position: absolute; left: 0; top: 0; bottom: 0; right: 0; pointer-events: none; }
-.ar-live { position: absolute; left: 0; top: 0; bottom: 0; right: 0; z-index: 10001; pointer-events: auto; }
 .map-navi-header, .map-navi-footer { position: absolute; left: 0; right: 0; z-index: 10003; pointer-events: auto; }
 .map-navi-header { top: 0; padding: 12px; }
 .instruction { height: 80px; display: flex; align-items: center; gap: 10px; padding: 12px; overflow: hidden; border-radius: 12px; background: rgba(2, 31, 56, .9); color: #fff; position: relative; }

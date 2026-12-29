@@ -40,17 +40,15 @@
     />
 
     <FooterModule
-      :navigation-enabled="hasNavigationMode(appStore.locateNavigate, routeMode)"
       :end-poi="endPoi"
       :footer-visible="footerVisible"
       :planning="planning"
-      :route-mode="routeMode"
       :route-option-key="routeOptionKey"
       :route-options="routeOptions"
       :route-status="routeStatus"
       :start-poi="startPoi"
       :t="t"
-      @navi="toNavi"
+      @simulate="startSimulation"
       @route-option="setRouteOption"
       @height-change="syncFooterHeight"
     />
@@ -785,19 +783,10 @@ const onBack = () => {
   close();
 };
 
-const toNavi = (type) => {
-  if (type !== 'simulate' && !hasNavigationMode(appStore.locateNavigate, routeMode.value)) return;
-  if (type !== "simulate" && !getLocatePoi()) {
-    showMessage(
-      t({
-        zh: "未检测到定位，无法导航",
-        en: "Location not detected. Navigation unavailable",
-      }),
-    );
-    return;
-  }
+const startSimulation = () => {
+  if (planning.value || routeStatus.value !== 2 || !hasRouteResult(routeData.value)) return;
   const options = {
-    type,
+    type: "simulate",
     mode: routeMode.value,
     startPoi: startPoi.value,
     endPoi: endPoi.value,
@@ -808,9 +797,6 @@ const toNavi = (type) => {
     distance: routeDistanceValue.value,
   };
   emit("to-navi", options);
-  window.dispatchEvent(
-    new CustomEvent("map-navi.prepare", { detail: { type } }),
-  );
   components.show("map-navi", options);
   hide({ preserveRoute: true });
 };

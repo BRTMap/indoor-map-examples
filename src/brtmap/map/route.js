@@ -93,7 +93,7 @@ export async function focusPoiOnMap(poi, { buildingID, minZoom, isCurrent } = {}
   if (targetFloor?.floorID && targetFloor.buildingID === targetBuildingID &&
     (targetFloor.floorID !== currentFloor?.floorID || targetBuildingID !== currentFloor?.buildingID)) {
     await new Promise((resolve) => {
-      map.setFloor({ buildingID: targetBuildingID, floor: targetFloor.floorID }, resolve);
+      map.setFloor({ buildingID: targetBuildingID, floor: targetFloor.floorNumber ?? targetFloor.floorID }, resolve);
     });
   }
 
