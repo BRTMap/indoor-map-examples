@@ -107,13 +107,7 @@ A production car finder needs parking records that link plates to spaces and map
 
 ## Contact
 
-[Open your email app](mailto:cloud@brtbeacon.com), copy the address below into webmail, or scan the QR code to contact us on WeChat.
-
-```text
-cloud@brtbeacon.com
-```
-
-Include the venue type, number of buildings and floors, target devices and whether you need live positioning.
+[cloud@brtbeacon.com](mailto:cloud@brtbeacon.com) · Include the venue type, number of buildings and floors, target devices and whether you need live positioning.
 
 <img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="Contact us on WeChat" width="156">
 

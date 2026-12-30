@@ -107,13 +107,7 @@ npm run dev
 
 ## 项目咨询
 
-可以[打开邮件应用](mailto:cloud@brtbeacon.com)，也可以复制下方地址到网页邮箱，或用微信扫描二维码联系我们。
-
-```text
-cloud@brtbeacon.com
-```
-
-请说明场馆类型、楼栋和楼层数量、目标终端以及是否需要实时定位。
+[cloud@brtbeacon.com](mailto:cloud@brtbeacon.com) · 请说明场馆类型、楼栋和楼层数量、目标终端以及是否需要实时定位。
 
 <img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="添加智石科技微信" width="156">
 
