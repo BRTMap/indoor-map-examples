@@ -50,14 +50,6 @@
 
 从[智石开放平台](https://open.brtmap.com)的「建筑与地图 → 建筑管理」核对建筑 ID 和地图访问令牌。
 
-使用授权数据包时，在每个应用目录的 `public/local-data/` 放入下列文件。它们不随 Git 仓库分发，仅安装依赖或填写建筑 ID 和令牌无法生成这些文件。
-
-- `project.json` 提供项目、建筑、应用配置和产品接口地址 `productApiOrigin`。
-- `places.json` 提供地图地点、楼层和分类，地点必须与当前建筑匹配。
-- `responses.json` 提供本地接口响应。产品接口和地图 SDK 仍需网络连接。
-
-浏览器可以读取前端配置和静态文件。只使用允许公开给终端的数据，勿写入服务端密钥。
-
 [地图 API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [室内定位](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK 交互示例](https://help.brtmap.com/online-example-threejs/index.html) · [智石科技官网](https://brtbeacon.cn/)
 
 还没有项目配置？可以先在线体验，或[申请试用配置](#联系方式)。

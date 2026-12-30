@@ -50,14 +50,6 @@ This repository contains the general mobile app. The five industry examples belo
 
 Verify your building ID and map token in the [BRT Open Platform](https://open.brtmap.com) under 建筑与地图 → 建筑管理.
 
-Place the authorized files below in `public/local-data/` in each app. Git excludes these files. Installing dependencies and entering a building ID and token alone will not create them.
-
-- `project.json` supplies the project, building, app configuration and product API origin (`productApiOrigin`).
-- `places.json` lists POIs, floors and categories for the same building.
-- `responses.json` supplies local API responses. The product API and map SDK still require network access.
-
-Browser clients can read frontend configuration and static files. Only use data approved for client access. Keep server secrets out of these files.
-
 [Map API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [Positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK playground](https://help.brtmap.com/online-example-threejs/index.html) · [BrightBeacon](https://brtbeacon.cn/)
 
 If you need a project configuration, try the live demo or [request evaluation access](#contact).
