@@ -182,4 +182,10 @@ For indoor mapping, multi-floor routing or on-site positioning, email [cloud@brt
 
 ## Usage and licensing
 
-This example uses BRT services. Check the permissions for the source code, SDK, maps and images before reuse or redistribution. Brand marks belong to their respective owners.
+The original sample application code in this repository is licensed under the [Apache License 2.0](LICENSE). You may use, modify and distribute it, including in commercial projects, subject to the license. When redistributing the code, include a copy of the license, mark modified files and retain applicable notices as required by Section 4. See [NOTICE](NOTICE) for attribution.
+
+This license covers only the original sample code. Check the terms for other resources separately.
+
+- The BRTMap mapping, positioning and navigation SDKs, building maps, point of interest (POI) data and online services have separate terms. Use your own authorized API keys and access tokens for deployment.
+- BRTMap and other brand names, trademarks and logos belong to their respective owners. Follow the applicable trademark rules when using them.
+- Assets such as images, videos and fonts, as well as third-party dependencies, are subject to their own licenses.
