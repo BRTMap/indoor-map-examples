@@ -38,7 +38,9 @@
 
 <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/qr/indoor-map-brtmap.png" alt="通用室内导航体验二维码" width="156"></a>
 
-**源码访问**　本仓库提供通用移动端源码。以下行业仓库仅向已授权账号开放，体验上表的应用无需 GitHub 权限。
+## 行业开源示例
+
+本仓库提供通用移动端源码。以下五个行业示例的原创应用源码也已按 [Apache License 2.0](LICENSE) 开源。SDK、地图数据和在线服务分别适用各自的授权条款。
 
 [医院导诊](https://github.com/BRTMap/hospital-indoor-navigation) · [会展导览](https://github.com/BRTMap/exhibition-indoor-map) · [商场电子导购](https://github.com/BRTMap/mall-indoor-map) · [文旅语音导览](https://github.com/BRTMap/indoor-audio-guide) · [停车场反向寻车](https://github.com/BRTMap/indoor-parking-navigation)
 

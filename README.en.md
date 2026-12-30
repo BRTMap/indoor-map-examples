@@ -38,7 +38,9 @@ On-site positioning can show the current user’s location, floor and heading an
 
 <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/qr/indoor-map-brtmap.png" alt="Indoor navigation demo QR" width="156"></a>
 
-**Source access**　This repository contains the general mobile app. The following source repositories require access. The demos above are public.
+## Open-source industry examples
+
+This repository contains the general mobile app. The five industry examples below are also open source under the [Apache License 2.0](LICENSE). SDKs, map data and online services have separate terms.
 
 [Hospital wayfinding](https://github.com/BRTMap/hospital-indoor-navigation) · [Exhibition guide](https://github.com/BRTMap/exhibition-indoor-map) · [Mall directory](https://github.com/BRTMap/mall-indoor-map) · [Audio guide](https://github.com/BRTMap/indoor-audio-guide) · [Parking and car finder](https://github.com/BRTMap/indoor-parking-navigation)
 
