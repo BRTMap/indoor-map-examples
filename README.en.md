@@ -16,8 +16,8 @@ Patients can find a clinic in the hospital directory. Exhibition visitors can lo
 
 <p align="center">
   <strong>Mobile web app</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/qr/indoor-map.png" width="212" alt="Scan to open Indoor map and route planner"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-map/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-map/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/qr/indoor-map-brtmap.png" width="212" alt="Scan to open Indoor map and route planner"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/index.html</a>
 </p>
 
 ## Explore the repositories

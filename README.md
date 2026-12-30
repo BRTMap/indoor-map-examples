@@ -16,8 +16,8 @@
 
 <p align="center">
   <strong>移动端应用</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/qr/indoor-map.png" width="212" alt="室内地图与路线规划体验二维码"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-map/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-map/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/readme/qr/indoor-map-brtmap.png" width="212" alt="室内地图与路线规划体验二维码"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-examples/index.html</a>
 </p>
 
 ## 按场景查看源码
