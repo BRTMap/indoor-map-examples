@@ -1,6 +1,6 @@
 # BRTMap indoor maps and multi-floor navigation with Vue 3
 
-[简体中文](README.md) · [Live demos](#demos) · [Integration](#setup) · [Contact](mailto:cloud@brtbeacon.com?subject=BRTMap%20Indoor%20map)
+[简体中文](README.md) · [Live demos](#demos) · [Integration](#setup) · [Contact](#contact)
 
 Find a shop, pick a floor and preview the route. This Vue 3 mobile web app connects point-of-interest (POI) search, interactive floor maps and simulated navigation with the BRTMap JavaScript SDK.
 
@@ -58,7 +58,7 @@ Browser clients can read frontend configuration and static files. Only use data 
 
 [Map API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [Positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK playground](https://help.brtmap.com/online-example-threejs/index.html) · [BrightBeacon](https://brtbeacon.cn/)
 
-If you need a project configuration, try the live demo or [request evaluation access](mailto:cloud@brtbeacon.com?subject=BRTMap%20Mobile%20Demo%20Access).
+If you need a project configuration, try the live demo or [request evaluation access](#contact).
 
 ## Run locally
 
@@ -107,7 +107,13 @@ A production car finder needs parking records that link plates to spaces and map
 
 ## Contact
 
-[cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20Indoor%20map) · Include the venue type, number of buildings and floors, target devices and whether you need live positioning.
+[Open your email app](mailto:cloud@brtbeacon.com), copy the address below into webmail, or scan the QR code to contact us on WeChat.
+
+```text
+cloud@brtbeacon.com
+```
+
+Include the venue type, number of buildings and floors, target devices and whether you need live positioning.
 
 <img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="Contact us on WeChat" width="156">
 
