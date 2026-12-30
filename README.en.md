@@ -40,7 +40,7 @@ On-site positioning can show the current user’s location, floor and heading an
 
 **Source access**　This repository contains the general mobile app. The following source repositories require access. The demos above are public.
 
-[Hospital wayfinding](https://github.com/BRTMap/hospital-indoor-navigation) · [Exhibition guide](https://github.com/BRTMap/exhibition-indoor-map) · [Mall directory](https://github.com/BRTMap/mall-indoor-map)
+[Hospital wayfinding](https://github.com/BRTMap/hospital-indoor-navigation) · [Exhibition guide](https://github.com/BRTMap/exhibition-indoor-map) · [Mall directory](https://github.com/BRTMap/mall-indoor-map) · [Audio guide](https://github.com/BRTMap/indoor-audio-guide) · [Parking and car finder](https://github.com/BRTMap/indoor-parking-navigation)
 
 <a name="setup"></a>
 

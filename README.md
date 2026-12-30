@@ -40,7 +40,7 @@
 
 **源码访问**　本仓库提供通用移动端源码。以下行业仓库仅向已授权账号开放，体验上表的应用无需 GitHub 权限。
 
-[医院导诊](https://github.com/BRTMap/hospital-indoor-navigation) · [会展导览](https://github.com/BRTMap/exhibition-indoor-map) · [商场电子导购](https://github.com/BRTMap/mall-indoor-map)
+[医院导诊](https://github.com/BRTMap/hospital-indoor-navigation) · [会展导览](https://github.com/BRTMap/exhibition-indoor-map) · [商场电子导购](https://github.com/BRTMap/mall-indoor-map) · [文旅语音导览](https://github.com/BRTMap/indoor-audio-guide) · [停车场反向寻车](https://github.com/BRTMap/indoor-parking-navigation)
 
 <a name="setup"></a>
 
