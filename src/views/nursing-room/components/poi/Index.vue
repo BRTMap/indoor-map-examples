@@ -5,15 +5,7 @@
 				<img src="../../assets/nursing.png" alt="">
 			</div>
 			<div class="content">
-				<div class="title">{{ $i18n.locale == "zh" ? poi.name : poi.nameEn }}</div>
-				<div class="state" v-if="!poi.compartments.length">
-					<span :class="poi.underMaintenance ? 'underMaintenance' : poi.occupied ? 'occupied' : 'free'"
-						:status="poi.status">{{
-							$i18n.locale == "zh"
-								? ["空闲中", "已占用", "维护中"][poi.status - 1]
-								: ["Idle", "Occupy", "Maintenance"][poi.status - 1]
-						}}</span>
-				</div>
+				<div class="title">{{ poi.floorName }} · {{ $i18n.locale == "zh" ? poi.name : poi.nameEn }}</div>
 			</div>
 
 			<div class="right" @click="toMap" v-if="poi.mapPoiId">
@@ -24,30 +16,14 @@
 			</div>
 		</div>
 		<div class="nursing" v-if="poi.compartments.length">
-			<div class="item" v-for="i in poi.compartments">
+			<div class="item" v-for="item in poi.compartments" :key="item.number">
 				<div class="content">
-					<div>
-						<span class="title">{{ i.name }}</span>
-						<i class="brt-icon brt-nursing-room"></i>
-					</div>
-					<span :class="i.underMaintenance || poi.underMaintenance
-						? 'underMaintenance'
-						: i.occupied
-							? 'occupied'
-							: 'free'
-						" :status="i.underMaintenance || poi.underMaintenance ? '3' : i.occupied ? '2' : '1'">{{
-							i.underMaintenance || poi.underMaintenance
-								? $i18n.locale == "zh"
-									? "维护中"
-									: "Maintenance"
-								: i.occupied
-									? $i18n.locale == "zh"
-										? "已占用"
-										: "Occupy"
-									: $i18n.locale == "zh"
-										? "空闲中"
-										: "Maintenance"
-						}}</span>
+					<span class="title">{{ $i18n.locale === "zh" ? item.number + "号哺乳间" : "Nursing room " + item.number }}</span>
+					<span :class="item.occupied ? 'occupied' : 'free'">
+						{{ item.occupied
+							? ($i18n.locale === "zh" ? "已占用" : "Occupied")
+							: ($i18n.locale === "zh" ? "空闲中" : "Available") }}
+					</span>
 				</div>
 			</div>
 		</div>
@@ -55,24 +31,21 @@
 </template>
 
 <script setup>
-import { defineProps, getCurrentInstance } from "vue";
 import { useRouter } from "vue-router";
 import { inject } from "vue";
 const router = useRouter();
 const customProps = inject("nursing-room-custom", {});
-let porps = defineProps({
+const props = defineProps({
 	poi: {
 		type: Object,
-		default: {},
+		required: true,
 	},
 });
 
-let { proxy } = getCurrentInstance();
-
-let customClass = customProps?.default?.customClass || "";
+const customClass = customProps?.default?.customClass || "";
 
 const toMap = () => {
-	router.push({ path: "/map", query: { poiId: porps.poi.mapPoiId, type: "2", routeMode: "walk", t: Date.now() } });
+	router.push({ path: "/map", query: { poiId: props.poi.mapPoiId, type: "2", routeMode: "walk", t: Date.now() } });
 };
 </script>
 
@@ -115,34 +88,6 @@ const toMap = () => {
 			.title {
 				color: #E88D7A;
 				font-size: 16px;
-			}
-
-			>.state {
-				span {
-					padding: 3px 6px;
-					border-radius: 2px;
-					font-size: 12px;
-				}
-
-				font-weight: normal;
-
-				span[status="1"] {
-					color: #00b578;
-				}
-
-				span[status="2"] {
-					color: #ff3141;
-				}
-
-				span[status="3"] {
-					color: #999999;
-				}
-
-				.underMaintenance {}
-
-				.free {}
-
-				.occupied {}
 			}
 		}
 
@@ -201,60 +146,17 @@ const toMap = () => {
 				justify-content: space-between;
 				color: #333;
 				font-size: 13px;
-
-				.brt-icon {
-					color: #333;
-					font-size: 20px;
-					margin-left: 5px;
-				}
 			}
 
-			.underMaintenance {
+			.free, .occupied {
 				padding: 2px 4px;
 				margin-left: 4px;
-				border-radius: 6px;
 				font-size: 12px;
+				white-space: nowrap;
 			}
 
-			.free {
-				padding: 2px 4px;
-				border-radius: 6px;
-				margin-left: 4px;
-				font-size: 12px;
-			}
-
-			.occupied {
-				padding: 2px 4px;
-				border-radius: 6px;
-				margin-left: 4px;
-				font-size: 12px;
-			}
-
-			span[status="1"] {
-				color: #04b578;
-			}
-
-			span[status="2"] {
-				color: #ff3141;
-			}
-
-			span[status="3"] {
-				color: #999999;
-			}
-
-			>.right {
-				>span[status="1"] {
-					color: #04b578;
-				}
-
-				>span[status="2"] {
-					color: #f89090;
-				}
-
-				>span[status="3"] {
-					color: #999999;
-				}
-			}
+			.free { color: #04b578; }
+			.occupied { color: #ff3141; }
 		}
 	}
 }

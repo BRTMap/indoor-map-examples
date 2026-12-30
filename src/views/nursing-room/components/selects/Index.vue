@@ -15,7 +15,7 @@
 
 			<!--哺乳间筛选-->
 			<div class="select" :class="{ active: selectOpts.current === 2 }">
-				<div class="title" @click="selectOpts.onChange(2)" @click.stop>
+				<div class="title" @click.stop="selectOpts.onChange(2)">
 					<span> {{ $i18n.locale == "zh" ? roomOpts.current?.label : roomOpts.current?.labelEn ??
 						roomOpts.current?.label }}</span>
 				</div>
@@ -27,7 +27,7 @@
 			<div class="select" :class="{ active: selectOpts.current === 3 }">
 				<div class="title" @click="selectOpts.onChange(3)">
 					<span> {{ $i18n.locale == "zh" ? statusOpts.current?.label : statusOpts.current?.labelEn ??
-						roomOpts.current?.label }}</span>
+						statusOpts.current?.label }}</span>
 				</div>
 
 
@@ -65,7 +65,7 @@
 <script setup>
 import Radios from "./Radios.vue";
 
-import { ref, reactive, defineProps, watch, onMounted, getCurrentInstance } from "vue";
+import { computed, ref, reactive, defineProps, watch, onMounted, getCurrentInstance } from "vue";
 
 let { proxy } = getCurrentInstance();
 
@@ -97,11 +97,10 @@ const selectOpts = reactive({
 });
 
 const change = () => {
-	console.log(1, "1");
 	proxy.$emit("select", {
 		floorName: floorOpts.value,
 		status: statusOpts.value,
-		roomName: roomOpts.value,
+		roomNumber: roomOpts.value,
 	});
 };
 
@@ -127,37 +126,22 @@ const floorOpts = reactive({
 	},
 });
 
-// 哺乳间筛选
+// 每层独立编号，可与楼层和状态组合筛选。
+const allRooms = { label: "全部哺乳间", labelEn: "All rooms", value: "all" };
 const roomOpts = reactive({
-	list: [
-		{
-			label: "全部母婴室",
-			labelEn: "All",
-			value: "all",
-		},
-		{
-			label: "有婴儿床",
-			labelEn: "Have a crib",
-			value: "1",
-		},
-		{
-			label: "无婴儿床",
-			labelEn: "Haven't a crib",
-			value: "2",
-		},
-	],
-	value: null,
-	current: {
-		label: "全部哺乳间",
-		labelEn: "All",
-		value: "all",
-	},
+	list: computed(() => {
+		const numbers = new Set(porps.RoomList.flatMap(room => room.compartments.map(item => item.number)));
+		return [allRooms, ...Array.from(numbers, number => ({
+			label: number + "号哺乳间",
+			labelEn: "Room " + number,
+			value: number,
+		}))];
+	}),
+	value: allRooms.value,
+	current: allRooms,
 	onChange: (item) => {
-		// current
 		roomOpts.current = item;
-		// value
 		roomOpts.value = item.value;
-		// close
 		selectOpts.current = -1;
 		change();
 	},
@@ -168,12 +152,12 @@ const statusOpts = reactive({
 	list: [
 		{
 			label: "全部状态",
-			labelEn: "All State",
+			labelEn: "All states",
 			value: "all",
 		},
 		{
 			label: "空闲中",
-			labelEn: "idle",
+			labelEn: "Available",
 			value: "1",
 		},
 		{
@@ -227,7 +211,6 @@ watch(
 			labelEn: "All Floors",
 			value: "all",
 		});
-		console.log(statusOpts, 'statusOpts.list[0]')
 	},
 	{ deep: true, immediate: true }
 );
@@ -252,7 +235,6 @@ onMounted(() => {
 			});
 		}
 	});
-	console.log(statusOpts.list[0], 'statusOpts.list[0]')
 	floorOpts.onChange(floorOpts.list[0]);
 	statusOpts.onChange(statusOpts.list[0]);
 });

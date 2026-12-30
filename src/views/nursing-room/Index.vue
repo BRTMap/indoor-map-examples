@@ -15,7 +15,7 @@
 				<div class="right">
 					<span
 						class="refresh"
-						@click="finfantData.fresh">
+						@click="refresh">
 						<i class="brt-icon brt-shuaxin"></i>
 					</span>
 				</div>
@@ -31,33 +31,32 @@
 			</div>
 			<div class="right">
 				<div class="all">
-					{{ $i18n.locale == "zh" ? "空闲母婴室" : "Idle Mother And Baby Room" }}
-					<div class="count">{{ freeLactation ?? "--" }}</div>
+					{{ $i18n.locale == "zh" ? "空闲哺乳间" : "Available" }}
+					<div class="count">{{ available ?? "--" }}</div>
 				</div>
 				<div class="occupy">
-					<div class="items">{{ $i18n.locale == "zh" ? "总个数:" : "Total Number:" }}&nbsp;&nbsp; {{ Lactation ?? "--" }}</div>
-					<div class="items">{{ $i18n.locale == "zh" ? "已占用:" : "Occupied:" }}&nbsp;&nbsp; {{ occupyLactation ?? "--" }}</div>
+					<div class="items">{{ $i18n.locale == "zh" ? "总间数:" : "Total:" }}&nbsp;&nbsp; {{ total ?? "--" }}</div>
+					<div class="items">{{ $i18n.locale == "zh" ? "已占用:" : "Occupied:" }}&nbsp;&nbsp; {{ occupied ?? "--" }}</div>
 				</div>
 			</div>
 		</div>
 
 		<div class="body">
 			<Selects
-				:RoomList="finfantData.OriginList"
-				@select="finfantData.Change"></Selects>
+				:RoomList="rooms"
+				@select="filters = $event"></Selects>
 			<div class="content">
 				<ul>
-					<template v-if="finfantData?.RoomList.length">
-						<li v-for="poi in finfantData.RoomList">
+					<template v-if="visibleRooms.length">
+						<li v-for="poi in visibleRooms" :key="poi.mapPoiId">
 							<Poi :poi="poi"></Poi>
 						</li>
 					</template>
-					<div
-						class="empty"
-          v-else-if="loading || error">
-						<PageError v-if="!loading && error">{{ $t("nursingRoom.error") }}</PageError>
-						<template v-else>--- {{ $t("nursingRoom.loading") }} ---</template>
-					</div>
+					<li v-else class="empty" role="status">
+						<PageError v-if="error">{{ $t("nursingRoom.error") }}</PageError>
+						<template v-else-if="loading">{{ $t("nursingRoom.loading") }}</template>
+						<template v-else>{{ $i18n.locale === "zh" ? "暂无符合条件的哺乳间" : "No matching rooms" }}</template>
+					</li>
 				</ul>
 			</div>
 		</div>
@@ -73,7 +72,7 @@ import { useNursingRooms } from './useNursingRooms';
 const props = defineProps({ customProps: { type: Object, default: () => ({}) } });
 provide('nursing-room-custom', props.customProps);
 const title = computed(() => props.customProps?.default?.titleOpts || null);
-const { finfantData, Lactation, freeLactation, occupyLactation, loading, error } = useNursingRooms();
+const { rooms, visibleRooms, total, available, occupied, filters, refresh, loading, error } = useNursingRooms();
 </script>
 
 <style lang="less">

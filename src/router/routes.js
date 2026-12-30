@@ -15,24 +15,7 @@ export const routes = [
     path: "/nursing-room",
     component: () => import("@/views/nursing-room/Index.vue"),
   },
-  {
-    path: "/empty-parking-nav",
-    name: "empty-parking-nav",
-    meta: { titleKey: "emptyParking.title" },
-    component: () => import("@/views/empty-parking-nav/Index.vue"),
-  },
-  {
-    path: "/empty-parking-nav/nearby",
-    meta: { titleKey: "emptyParking.nearbyTitle" },
-    props: { mode: "nearby" },
-    component: () => import("@/views/empty-parking-nav/ParkingList.vue"),
-  },
-  {
-    path: "/empty-parking-nav/facility",
-    meta: { titleKey: "emptyParking.facilityTitle" },
-    props: { mode: "facility" },
-    component: () => import("@/views/empty-parking-nav/ParkingList.vue"),
-  },
+  { path: "/empty-parking-nav/:pathMatch(.*)*", redirect: "/find-car" },
   // Brand List
   {
     path: "/brand-list",
@@ -44,11 +27,7 @@ export const routes = [
     component: () => import("@/views/map/Index.vue"),
   },
 
-  {
-    path: "/live",
-    name: "live-vr",
-    component: () => import("@/views/live/Index.vue"),
-  },
+  { path: "/live", redirect: "/map" },
 
   // Collection
   {

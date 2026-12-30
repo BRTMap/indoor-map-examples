@@ -106,10 +106,6 @@
           <img :src="mapIcon" alt="" />
           <span>{{ t({ zh: "查看地图", en: "View Map" }) }}</span>
         </button>
-        <button type="button" @click="router.push('/empty-parking-nav')">
-          <img :src="parkingIcon" alt="" />
-          <span>{{ t({ zh: "空车位导航", en: "Empty Parking" }) }}</span>
-        </button>
       </section>
     </main>
 
@@ -239,7 +235,6 @@ import { useAppStore, useFindCarStore } from "@/pinia";
 import CustomKeyboard from "@/components/custom-keyboard/Index.vue";
 import findCarIcon from "@/assets/home/menu-05.png";
 import mapIcon from "@/assets/home/menu-02.png";
-import parkingIcon from "@/assets/home/menu-06.png";
 
 const router = useRouter();
 const appStore = useAppStore();
@@ -777,12 +772,10 @@ onActivated(() => {
 }
 
 .quick-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
   margin-top: 12px;
 
   button {
+    width: 100%;
     height: 66px;
     display: flex;
     align-items: center;

@@ -27,7 +27,9 @@
           </button>
         </li>
       </ul>
-
+      <div v-else class="state empty-state" role="status">
+        {{ t({ zh: "暂无收藏", en: "No favorites yet" }) }}
+      </div>
     </main>
 
     <footer v-if="editing && records.length" class="edit-toolbar">

@@ -78,12 +78,6 @@ export const moreItems = [
     action: "share",
   },
   {
-    key: "emptyParkingNav",
-    icon: menu06,
-    label: { zh: "空车位导航", en: "Empty Parking" },
-    route: { path: "/empty-parking-nav" },
-  },
-  {
     key: "collection",
     icon: menu01,
     label: { zh: "收藏", en: "Collection" },

@@ -19,6 +19,14 @@ export async function getParkingSpacesFromMap(buildingId) {
     .map(poi => ({ spaceNo: poi.NAME, poi }));
 }
 
+export async function getNursingRoomsFromMap(buildingId) {
+  if (!buildingId) throw new Error('Missing building ID');
+  const { all } = await read('places');
+  return all
+    .filter(poi => poi.BUILDING_ID === buildingId && String(poi.CATEGORY_ID) === '160015' && poi.POI_ID)
+    .sort((a, b) => a.FLOOR_NUMBER - b.FLOOR_NUMBER);
+}
+
 export async function getProject() {
   const project = await read('project');
   if (project.code !== 0 || !project.result?.building?.id) throw new Error('本地项目数据不完整');

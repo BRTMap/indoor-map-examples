@@ -12,7 +12,6 @@
   "dependencies": {
     "axios": "0.24.0",
     "brt-utils": "1.2.4-beta2",
-    "photo-sphere-viewer": "4.8.1",
     "pinia": "3.0.4",
     "qrcode": "1.5.4",
     "swiper": "12.2.0",

@@ -7,11 +7,6 @@
     </p>
     <MapModels />
     <MapStickers />
-    <MapVrPreviewPoints
-      :visible="vrMarkersVisible"
-      :focus-allowed="vrMarkerFocusAllowed"
-      @change="openVrPoint"
-    />
     <MapControlTransition direction="left">
       <CompassControl
         v-show="!navigating && !navigationEnded && !routePlanningVisible"
@@ -75,7 +70,6 @@ import QuickMenuBar from "./components/QuickMenuBar.vue";
 import MapControlTransition from "./components/MapControlTransition.vue";
 import MapModels from "./components/MapModels.vue";
 import MapStickers from "./components/MapStickers.vue";
-import MapVrPreviewPoints from "./components/MapVrPreviewPoints.vue";
 //
 const route = useRoute();
 const router = useRouter();
@@ -107,31 +101,6 @@ const showPageBack = computed(
   () =>
     router.getRoutes().find((item) => item.path === "/")?.redirect !== "/map",
 );
-const vrMarkersVisible = computed(() =>
-  route.path === "/map" && !syncLoading.value && !searching.value &&
-  !routePlanningVisible.value && !navigating.value && !navigationEnded.value,
-);
-const vrMarkerFocusAllowed = computed(() =>
-  vrMarkersVisible.value && !route.query.poiid && !route.query.poiId && !route.query.endpoiid &&
-  !components.hasVisible(["map-poi-detail", "map-poi-intro"]),
-);
-let openingVrPoint = false;
-
-async function openVrPoint(point) {
-  if (!vrMarkersVisible.value || openingVrPoint) return;
-  openingVrPoint = true;
-  try {
-    const poiId = point.poiId ?? point.poi?.POI_ID;
-    await router.push({
-      name: "live-vr",
-      query: { id: String(point.id), poiId: poiId ? String(poiId) : undefined, t: Date.now() },
-      state: { fromMapVr: true, vrPoint: point },
-    });
-  } finally {
-    openingVrPoint = false;
-  }
-}
-
 let handledPoiQueryKey = "";
 let poiQueryRequest = 0;
 
@@ -223,8 +192,7 @@ const resolveCoordinateStart = ({ x, y, floor, name, nameEn }) => {
     BUILDING_ID: appStore.project?.building?.id || appStore.product?.buildingId,
   };
 };
-const handlePoiQuery = async (query = route.query) => {
-  if (route.path !== "/map") return;
+const parsePoiQuery = (query) => {
   const planning = String(query.type) === "2";
   const legacyRoute = planning && Boolean(query.endpoiid);
   const coordinateRoute =
@@ -236,6 +204,18 @@ const handlePoiQuery = async (query = route.query) => {
     : legacyRoute
       ? query.endpoiid
       : query.poiid || query.poiId;
+  return { planning, legacyRoute, coordinateRoute, syncedRoute, poiId };
+};
+const resolveTargetPoi = async (query, poiId) => {
+  if (!poiId) return null;
+  return (
+    getStoredPoi(query.parkingPoiKey) ||
+    resolvePoiFromQuery(poiId, query.buildingId)
+  );
+};
+const handlePoiQuery = async (query, targetPoi) => {
+  if (route.path !== "/map") return;
+  const { planning, legacyRoute, coordinateRoute, syncedRoute, poiId } = parsePoiQuery(query);
   if (!poiId) {
     clearPoiError();
     poiQueryRequest += 1;
@@ -266,8 +246,7 @@ const handlePoiQuery = async (query = route.query) => {
   const isCurrent = () => request === poiQueryRequest && route.path === "/map";
   try {
     const [poi, startPoi] = await Promise.all([
-      getStoredPoi(query.parkingPoiKey) ||
-        resolvePoiFromQuery(poiId, query.buildingId),
+      targetPoi ?? resolveTargetPoi(query, poiId),
       coordinateRoute
         ? resolveCoordinateStart(query)
         : legacyRoute &&
@@ -331,9 +310,14 @@ onMounted(async () => {
   window.addEventListener("map-navi.ended", showNavigationEnded);
   window.addEventListener("map-navi-ended.close", resetAfterNavigation);
   try {
-    // create map
-    const parkingFloor = getStoredPoi(route.query.parkingPoiKey)?.FLOOR_ID;
-    const { $dom, $map } = await createMap({}, parkingFloor ? { floorID: parkingFloor } : {});
+    // SDK 首次加载时可能用默认楼层覆盖 setFloor，初始化和展示共用同一次 POI 查询。
+    const query = route.query;
+    const targetPoi = resolveTargetPoi(query, parsePoiQuery(query).poiId);
+    void handlePoiQuery(query, targetPoi);
+    const poi = await targetPoi.catch(() => null);
+    if (!mapRef.value) return;
+    const floorID = poi?.FLOOR_ID ?? poi?.floorID ?? poi?.floorId;
+    const { $dom, $map } = await createMap({}, floorID ? { floorID } : {});
     await nextTick();
     mapRef.value?.appendChild($dom);
     $map?.resize();

@@ -27,7 +27,7 @@ instance.interceptors.response.use(response => {
   return response.data;
 }, error => {
   // 对响应错误做点什么
-  return Promise.reject(error.config?.preserveHttpError ? error : error.response?.data || error);
+  return Promise.reject(error.response?.data || error);
 });
 
 // export instance

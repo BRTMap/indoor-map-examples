@@ -24,8 +24,8 @@
       </button>
       <section class="card functions">
         <h2>
-          <span>{{ t("home.functions") }}</span
-          ><small>COMMON FUNCTIONS</small>
+          <span>{{ t("home.functions") }}</span>
+          <small v-if="i18n.global.locale !== 'en'">COMMON FUNCTIONS</small>
         </h2>
         <ul class="menu-grid">
           <li v-for="item in commonFunctions" :key="item.key">
@@ -37,8 +37,8 @@
       </section>
       <section v-if="facilitiesLoading || facilitiesError || facilities.length" class="card facilities" :aria-busy="facilitiesLoading">
         <h2>
-          <span>{{ t("home.facilities") }}</span
-          ><small>SERVICE FACILITIES</small>
+          <span>{{ t("home.facilities") }}</span>
+          <small v-if="i18n.global.locale !== 'en'">SERVICE FACILITIES</small>
         </h2>
         <div v-if="facilitiesLoading" class="state">
           {{ t("home.loading") }}
