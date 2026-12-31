@@ -17,17 +17,17 @@
 | [会展导览](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html) | 搜索展位、展厅或出入口，试搜「1号馆」并查看所在楼层。 | [二维码](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-mobile-brtmap.png) |
 | [会展导引屏](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html) | 在触摸屏查餐饮和服务设施，规划路线后扫码带到手机。 | [二维码](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-kiosk-brtmap.png) |
 | [商场电子导购](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html) | 按区域、楼层、品类或首字母找店，试搜 NIKE 并查看门店位置。 | [二维码](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/readme/qr/mall-indoor-map-brtmap.png) |
-| [停车场反向寻车](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-parking-navigation/index.html) | 输入部分车牌查看 5 条模拟结果，输入完整车牌看详情，将车位设为终点。 | [二维码](docs/demos/indoor-parking-navigation-brtmap.png) |
-| [文旅语音导览](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html) | 在地图上找观鸟屋、实验区和缓冲区。随行讲解需要配置音频与现场触发条件。 | [二维码](docs/demos/indoor-audio-guide-brtmap.png) |
-| [通用横屏](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-kiosk/landscape/index.html) | 按品牌查门店，从固定安装点规划路线，扫码转到手机。 | [二维码](docs/demos/indoor-map-kiosk-landscape-brtmap.png) |
-| [通用竖屏](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-kiosk/portrait/index.html) | 在竖屏上浏览分类、查找公共设施，打开详情并查看到达路线。 | [二维码](docs/demos/indoor-map-kiosk-portrait-brtmap.png) |
+| [停车场反向寻车](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-parking-navigation/index.html) | 输入部分车牌查看 5 条模拟结果，输入完整车牌看详情，将车位设为终点。 | [二维码](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/indoor-parking-navigation-brtmap.png) |
+| [文旅语音导览](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html) | 在地图上找观鸟屋、实验区和缓冲区。随行讲解需要配置音频与现场触发条件。 | [二维码](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/indoor-audio-guide-brtmap.png) |
+| [通用横屏](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-kiosk/landscape/index.html) | 按品牌查门店，从固定安装点规划路线，扫码转到手机。 | [二维码](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/indoor-map-kiosk-landscape-brtmap.png) |
+| [通用竖屏](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-kiosk/portrait/index.html) | 在竖屏上浏览分类、查找公共设施，打开详情并查看到达路线。 | [二维码](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/indoor-map-kiosk-portrait-brtmap.png) |
 
 点击场景直接打开应用。电脑上可点「二维码」后用手机扫码。会展和通用导引屏建议在对应方向的大屏浏览。
 
 <p align="center">
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/hospital-indoor-navigation/index.html"><img src="docs/demos/hospital-directory.jpg" alt="医院导诊" width="24%"></a>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="docs/demos/exhibition-mobile.jpg" alt="会展导览" width="24%"></a>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="docs/demos/mall-map.jpg" alt="商场电子导购" width="24%"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/hospital-indoor-navigation/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/hospital-directory.jpg" alt="医院导诊" width="24%"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/exhibition-mobile.jpg" alt="会展导览" width="24%"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/mall-map.jpg" alt="商场电子导购" width="24%"></a>
 </p>
 
 ## 试一条路线
@@ -105,7 +105,7 @@ npm run dev
 
 如需室内地图制作、跨楼层路网配置或现场定位接入，请邮件联系 [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com)，或用微信扫描下方二维码添加好友。添加时请备注 **BRTMap + 项目类型**，例如「BRTMap 展馆导览」。
 
-<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="微信添加好友二维码" width="240" />
+<img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/readme/wechat.png" alt="微信添加好友二维码" width="240" />
 
 ## 使用与授权
 

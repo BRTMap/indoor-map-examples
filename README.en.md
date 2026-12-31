@@ -17,17 +17,17 @@ Find a shop, pick a floor and preview the route. This Vue 3 mobile web app conne
 | [Exhibition guide](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html) | Find a booth, hall or entrance. Try 1号馆 (Hall 1) and check the floor. | [QR](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-mobile-brtmap.png) |
 | [Exhibition kiosk](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html) | Find dining or amenities on the touchscreen. Plan a route and scan its QR code to continue on a phone. | [QR](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-kiosk-brtmap.png) |
 | [Mall directory](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html) | Browse by area, floor, category or initial. Search for NIKE and locate a store on the map. | [QR](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/readme/qr/mall-indoor-map-brtmap.png) |
-| [Car finder](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-parking-navigation/index.html) | Enter part of a plate for five simulated matches or a full plate for details. Route to the parking space. | [QR](docs/demos/indoor-parking-navigation-brtmap.png) |
-| [Audio guide](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html) | Explore bird hides, research areas and buffer zones. Automatic playback requires configured audio and on-site triggers. | [QR](docs/demos/indoor-audio-guide-brtmap.png) |
-| [Landscape kiosk](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-kiosk/landscape/index.html) | Look up a store, plan a route from the installed screen and scan to continue on mobile. | [QR](docs/demos/indoor-map-kiosk-landscape-brtmap.png) |
-| [Portrait kiosk](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-kiosk/portrait/index.html) | Browse categories, look up amenities and open directions from a place detail page. | [QR](docs/demos/indoor-map-kiosk-portrait-brtmap.png) |
+| [Car finder](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-parking-navigation/index.html) | Enter part of a plate for five simulated matches or a full plate for details. Route to the parking space. | [QR](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/indoor-parking-navigation-brtmap.png) |
+| [Audio guide](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html) | Explore bird hides, research areas and buffer zones. Automatic playback requires configured audio and on-site triggers. | [QR](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/indoor-audio-guide-brtmap.png) |
+| [Landscape kiosk](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-kiosk/landscape/index.html) | Look up a store, plan a route from the installed screen and scan to continue on mobile. | [QR](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/indoor-map-kiosk-landscape-brtmap.png) |
+| [Portrait kiosk](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-map-kiosk/portrait/index.html) | Browse categories, look up amenities and open directions from a place detail page. | [QR](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/indoor-map-kiosk-portrait-brtmap.png) |
 
 Open a demo by name or open its QR image and scan it with a phone. For kiosks, use a display with the matching orientation.
 
 <p align="center">
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/hospital-indoor-navigation/index.html"><img src="docs/demos/hospital-directory.jpg" alt="Hospital wayfinding" width="24%"></a>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="docs/demos/exhibition-mobile.jpg" alt="Exhibition guide" width="24%"></a>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="docs/demos/mall-map.jpg" alt="Mall directory" width="24%"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/hospital-indoor-navigation/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/hospital-directory.jpg" alt="Hospital wayfinding" width="24%"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/exhibition-mobile.jpg" alt="Exhibition guide" width="24%"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/mall-indoor-map/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/demos/mall-map.jpg" alt="Mall directory" width="24%"></a>
 </p>
 
 ## Try a route
@@ -103,7 +103,7 @@ A production car finder needs parking records that link plates to spaces and map
 
 For indoor mapping, multi-floor routing or on-site positioning, email [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com) or scan the QR code below to add us on WeChat. In your friend request, include **BRTMap + project type**, for example, “BRTMap exhibition guide”.
 
-<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="Scan to add us on WeChat" width="240" />
+<img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/indoor-map-examples/docs/readme/wechat.png" alt="Scan to add us on WeChat" width="240" />
 
 ## Usage and licensing
 
