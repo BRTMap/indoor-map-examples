@@ -4,10 +4,11 @@
       <component :is="Component" />
     </keep-alive>
   </router-view>
+  <ProjectConsultation />
 </template>
 
 <script setup>
-// ...
+import ProjectConsultation from '@/components/project-consultation/Index.vue';
 </script>
 
 <style lang="less">
